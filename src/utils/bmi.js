@@ -1,3 +1,5 @@
+export { calculateTDEE, WA_COACH_NUMBER, r10 } from './calorieCalculator';
+
 export const calculateBMI = ({ heightValue, heightUnit, weightValue, weightUnit, feet, inches }) => {
   let heightMeters = 0;
   let weightKg = 0;

@@ -24,14 +24,10 @@ export const Header = () => {
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Coach', path: '/coach' },
-    { name: 'Coaching', path: '/coaching' },
     { name: 'Transformations', path: '/transformations' },
     { name: 'E-Books', path: '/ebooks' },
     { name: 'BMI Calculator', path: '/bmi-calculator' },
-    { name: 'Community', path: '/community' },
-    { name: 'FAQ', path: '/faq' },
-    { name: 'Resources', path: '/resources' },
-    { name: 'Contact', path: '/contact' }
+    { name: 'Community', path: '/community' }
   ];
 
   const handleHomeClick = () => {
@@ -39,56 +35,52 @@ export const Header = () => {
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 before:absolute before:inset-x-0 before:top-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-white/15 before:to-transparent ${
-        scrolled
-          ? 'bg-[#050505]/85 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.7)]'
-          : 'bg-[#050505]/75 backdrop-blur-lg border-b border-white/[0.06]'
-      }`}
-    >
-      <div className="h-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+    <header className="fixed top-2.5 sm:top-4 inset-x-0 z-50 flex flex-col items-center px-3 sm:px-6 pointer-events-none">
+      {/* Floating Glassmorphic Capsule */}
+      <div
+        className={`w-full max-w-6xl rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-3 pointer-events-auto transition-all duration-300 ${
+          scrolled
+            ? 'bg-[#050505]/80 backdrop-blur-2xl border border-white/15 shadow-[0_15px_40px_rgba(0,0,0,0.85),0_0_20px_rgba(237,4,23,0.12)]'
+            : 'bg-[#050505]/40 backdrop-blur-2xl border border-white/10 shadow-[0_12px_35px_rgba(0,0,0,0.65),0_0_15px_rgba(237,4,23,0.08)]'
+        }`}
+      >
         {/* Brand / Logo */}
         <Link
           to="/"
           onClick={handleHomeClick}
-          className="flex items-center gap-3 group shrink-0 outline-none focus:outline-none"
+          className="flex items-center gap-2 sm:gap-2.5 group shrink-0 outline-none focus:outline-none py-1"
         >
-          <div className="relative w-10 h-10 rounded-full overflow-hidden ring-1 ring-white/10 group-hover:ring-[#E50924] transition-all duration-300 bg-[#0B0B0B] flex items-center justify-center shadow-[0_0_15px_rgba(0,0,0,0.8)] group-hover:shadow-[0_0_20px_rgba(229,9,36,0.35)]">
-            <img
-              src="/mould-up-logo.jpg"
-              alt="MOULD UP Logo"
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-            />
-          </div>
-          <div className="flex items-baseline tracking-wider">
-            <span className="font-barlow text-2xl md:text-3xl font-extrabold uppercase text-[#E5E2E1] tracking-widest drop-shadow-sm">
-              MOULD
-            </span>
-            <span className="font-barlow text-2xl md:text-3xl font-extrabold uppercase text-[#E50924] ml-1 tracking-widest drop-shadow-[0_0_12px_rgba(229,9,36,0.5)]">
-              UP
-            </span>
-          </div>
+          <img
+            src="/log.png"
+            alt="MOULD UP"
+            className="h-7 sm:h-8 md:h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-300 filter drop-shadow-[0_2px_12px_rgba(237,4,23,0.35)]"
+          />
+          {/* Subtle vertical divider matching reference */}
+          <span className="mx-1 sm:mx-2 h-4 w-[1px] bg-red-600/40 hidden lg:inline-block" />
         </Link>
 
-        {/* Desktop Glass Navigation */}
-        <nav className="hidden xl:flex items-center gap-1.5 2xl:gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.06] backdrop-blur-md shadow-inner">
+        {/* Desktop Navigation Links (Coaching & Resources removed) */}
+        <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
           {navLinks.map((link) => (
             <NavLink
               key={link.path}
               to={link.path}
               onClick={link.path === '/' ? handleHomeClick : undefined}
               className={({ isActive }) =>
-                `relative px-3 py-1.5 rounded-full text-xs 2xl:text-[13px] font-barlow font-bold uppercase tracking-wider transition-all duration-200 outline-none focus:outline-none flex items-center gap-1.5 select-none ${
+                `whitespace-nowrap px-3 py-1.5 rounded-full text-[13px] 2xl:text-sm font-inter font-medium transition-all duration-200 outline-none flex items-center gap-1.5 select-none ${
                   isActive
-                    ? 'text-white bg-white/[0.1] border border-white/[0.15] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_0_15px_rgba(229,9,36,0.15)]'
-                    : 'text-[#A6A6A6] hover:text-white hover:bg-white/[0.05] border border-transparent'
+                    ? 'text-white bg-[#280407]/90 border border-[#ED0417]/75 shadow-[0_0_15px_rgba(237,4,23,0.35)]'
+                    : 'text-[#D1D5DB] hover:text-white hover:bg-white/[0.06] border border-transparent'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
                   {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#E50924] shadow-[0_0_8px_#E50924] animate-pulse shrink-0" />
+                    <span className="relative flex h-1.5 w-1.5 shrink-0">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#ED0417] shadow-[0_0_6px_#ED0417]"></span>
+                    </span>
                   )}
                   <span>{link.name}</span>
                 </>
@@ -97,12 +89,11 @@ export const Header = () => {
           ))}
         </nav>
 
-        {/* Header Right Actions: Clean CTA (No Shop, No Login) */}
-        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-          {/* Start Your Journey CTA */}
+        {/* Right CTA Button */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Link
             to="/coaching"
-            className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#E50924] via-[#DE0822] to-[#B3061A] text-white text-xs font-barlow font-bold uppercase tracking-wider shadow-[0_0_20px_rgba(229,9,36,0.35)] hover:shadow-[0_0_30px_rgba(229,9,36,0.6)] border border-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] outline-none focus:outline-none"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 rounded-full bg-[#ED0417] hover:bg-[#ff1a2b] text-white text-xs sm:text-sm font-inter font-semibold shadow-[0_0_20px_rgba(237,4,23,0.45)] hover:shadow-[0_0_30px_rgba(237,4,23,0.7)] transition-all duration-300 hover:scale-105 active:scale-95 outline-none"
           >
             <span>Start Your Journey</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -111,28 +102,28 @@ export const Header = () => {
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden p-2.5 rounded-full bg-white/[0.04] border border-white/10 text-[#C5C7CA] hover:text-white hover:border-[#E50924]/60 hover:bg-white/[0.08] transition-all outline-none focus:outline-none"
+            className="lg:hidden p-2 rounded-full bg-white/[0.05] border border-white/10 text-[#C5C7CA] hover:text-white hover:border-[#ED0417]/60 hover:bg-white/[0.1] transition-all outline-none"
             aria-label="Toggle Navigation Menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5 text-white" />}
+            {mobileMenuOpen ? <X className="w-5 h-5 text-white" /> : <Menu className="w-5 h-5 text-white" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu - Clean Glassmorphism */}
+      {/* Mobile Glass Drawer Floating Card */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-[#0A0A0A]/95 backdrop-blur-2xl border-b border-white/[0.08] px-6 py-6 shadow-2xl animate-fadeIn max-h-[85vh] overflow-y-auto">
-          <div className="flex flex-col gap-2">
+        <div className="lg:hidden w-full max-w-6xl mt-2 rounded-2xl bg-[#090909]/95 backdrop-blur-2xl border border-white/15 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.9)] animate-fadeIn pointer-events-auto max-h-[80vh] overflow-y-auto">
+          <div className="flex flex-col gap-1.5">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
                 to={link.path}
                 onClick={link.path === '/' ? handleHomeClick : undefined}
                 className={({ isActive }) =>
-                  `px-4 py-3 rounded-xl text-sm font-barlow font-bold uppercase tracking-wider transition-all flex items-center justify-between outline-none ${
+                  `px-4 py-2.5 rounded-xl text-sm font-barlow font-bold uppercase tracking-wider transition-all flex items-center justify-between outline-none ${
                     isActive
-                      ? 'bg-white/[0.08] text-white border border-white/[0.12] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]'
-                      : 'text-[#C5C7CA] hover:bg-white/[0.04] hover:text-white border border-transparent'
+                      ? 'bg-[#280407] text-white border border-[#ED0417]/70 shadow-[0_0_12px_rgba(237,4,23,0.3)]'
+                      : 'text-[#C5C7CA] hover:bg-white/[0.05] hover:text-white border border-transparent'
                   }`
                 }
               >
@@ -140,20 +131,20 @@ export const Header = () => {
                   <>
                     <div className="flex items-center gap-2.5">
                       {isActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#E50924] shadow-[0_0_8px_#E50924]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#ED0417] shadow-[0_0_8px_#ED0417]" />
                       )}
                       <span>{link.name}</span>
                     </div>
-                    <span className={isActive ? 'text-[#E50924]' : 'text-neutral-600'}>→</span>
+                    <span className={isActive ? 'text-[#ED0417]' : 'text-neutral-600'}>→</span>
                   </>
                 )}
               </NavLink>
             ))}
 
-            <div className="pt-4 mt-2 border-t border-white/[0.08] flex flex-col gap-3">
+            <div className="pt-3 mt-1 border-t border-white/[0.08]">
               <Link
                 to="/coaching"
-                className="w-full text-center py-3.5 rounded-full bg-gradient-to-r from-[#E50924] via-[#DE0822] to-[#B3061A] text-white text-sm font-barlow font-bold uppercase tracking-wider shadow-[0_0_20px_rgba(229,9,36,0.35)] border border-white/20"
+                className="w-full block text-center py-3 rounded-full bg-[#ED0417] hover:bg-[#ff1a2b] text-white text-xs font-barlow font-bold uppercase tracking-wider shadow-[0_0_20px_rgba(237,4,23,0.4)] transition-all"
               >
                 Start Your Journey
               </Link>

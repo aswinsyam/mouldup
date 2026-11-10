@@ -1,12 +1,30 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { MessageSquare, X } from 'lucide-react';
 import { FAQAssistant } from './FAQAssistant';
 
 export const FloatingFAQ = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.pathname === '/') {
+      const handleScroll = () => {
+        setVisible(window.scrollY > 350);
+      };
+      handleScroll();
+      window.addEventListener('scroll', handleScroll);
+      return () => window.removeEventListener('scroll', handleScroll);
+    } else {
+      setVisible(true);
+    }
+  }, [location.pathname]);
+
+  if (!visible) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-40">
+    <div className="fixed bottom-6 right-6 z-40 animate-fadeIn">
       {/* Floating Flyout Window */}
       {isOpen && (
         <div className="mb-4 w-[92vw] sm:w-[420px] max-w-full shadow-2xl rounded overflow-hidden animate-fadeIn">

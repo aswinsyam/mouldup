@@ -14,7 +14,16 @@ import {
   FileText,
   Star,
   Activity,
-  Bot
+  Bot,
+  BarChart2,
+  Brain,
+  Play,
+  Trophy,
+  Target,
+  Heart,
+  ChevronDown,
+  X,
+  Sparkles
 } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { SectionHeading } from '../components/common/SectionHeading';
@@ -32,116 +41,300 @@ import { coachProfile } from '../data/coach';
 export const Home = () => {
   const [selectedPlanForEnroll, setSelectedPlanForEnroll] = useState(null);
   const [enrollModalOpen, setEnrollModalOpen] = useState(false);
+  const [storyModalOpen, setStoryModalOpen] = useState(false);
 
   const handleSelectPlan = (plan) => {
     setSelectedPlanForEnroll(plan);
     setEnrollModalOpen(true);
   };
 
+  const handleScrollToNext = () => {
+    const target = document.getElementById('about-section');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="w-full bg-[#050505] overflow-hidden">
       {/* ========================================================
-          HERO BANNER: FIT-TO-SCREEN RESPONSIVE MOULD UP BRANDING
+          HERO BANNER: EXACT SIGNATURE MOULD UP LOOK
       ======================================================== */}
-      <section className="relative w-full min-h-[calc(100vh-80px)] flex flex-col justify-center items-center overflow-hidden bg-[#050505] px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 border-b border-white/[0.08]">
-        {/* Atmospheric Ambient Glows */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] lg:w-[1000px] h-[350px] lg:h-[450px] bg-[#E50924]/15 rounded-full blur-[140px] pointer-events-none"></div>
+      <section className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-[#050505] pt-20 sm:pt-24 pb-4 sm:pb-6 border-b border-white/[0.08]">
+        {/* Layer 1: Photorealistic Background Image with Athlete & Red Geometric Slashes */}
+        <div
+          className="absolute inset-0 z-0 bg-cover bg-no-repeat bg-[center_right] lg:bg-right pointer-events-none translate-y-12 sm:translate-y-16 lg:translate-y-20"
+          style={{ backgroundImage: "url('/mouldhero.png')" }}
+        />
 
-        <div className="max-w-6xl w-full mx-auto relative z-10 flex flex-col items-center text-center my-auto">
-          {/* Dominant Fit-To-Screen Official Logo Banner Artwork */}
-          <div className="w-full max-w-4xl lg:max-w-5xl xl:max-w-6xl relative group mb-6 sm:mb-8">
-            {/* Dramatic Backlight Radiance */}
-            <div className="absolute -inset-4 sm:-inset-6 bg-gradient-to-r from-[#E50924]/25 via-[#E50924]/15 to-[#E50924]/25 blur-3xl opacity-75 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
-            
-            <div className="relative rounded-2xl overflow-hidden border border-white/[0.07] bg-[#050505] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95),0_0_50px_rgba(229,9,36,0.18)]">
-              <img
-                src="/mould-up-logo.jpg"
-                alt="MOULD UP - Build Your Body. Shape Your Mind. Master Fitness & Biomechanics"
-                className="w-full h-auto object-contain max-h-[46vh] sm:max-h-[52vh] lg:max-h-[56vh] mx-auto filter drop-shadow-[0_20px_45px_rgba(0,0,0,0.98)] transform group-hover:scale-[1.01] transition-transform duration-700 ease-out"
-              />
-              {/* Seamless Vignette Feathering to organically blend JPEG edges */}
-              <div className="absolute inset-x-0 bottom-0 h-10 sm:h-16 pointer-events-none bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent"></div>
-              <div className="absolute inset-x-0 top-0 h-6 sm:h-10 pointer-events-none bg-gradient-to-b from-[#050505]/50 to-transparent"></div>
-              <div className="absolute inset-y-0 left-0 w-6 sm:w-14 pointer-events-none bg-gradient-to-r from-[#050505]/70 to-transparent"></div>
-              <div className="absolute inset-y-0 right-0 w-6 sm:w-14 pointer-events-none bg-gradient-to-l from-[#050505]/70 to-transparent"></div>
+        {/* Layer 2: Seamless Dark Vignette Gradient across Left Column */}
+        <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#050505] via-[#050505]/85 sm:via-[#050505]/60 to-transparent md:w-[62%] lg:w-[54%] pointer-events-none" />
+
+        {/* Layer 3: Ambient Red Backlight Glow behind typography */}
+        <div className="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[450px] lg:w-[600px] h-[300px] lg:h-[400px] bg-[#ED0417]/10 rounded-full blur-[130px] pointer-events-none z-0" />
+
+        {/* Main Content Area */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-center my-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-2 sm:py-4">
+            {/* Left Column: Signature Typography, CTAs & Feature Chips */}
+            <div className="lg:col-span-7 xl:col-span-7 flex flex-col items-start text-left">
+              {/* Eyebrow Tag: Red Dumbbell + WELCOME TO + Accent Line */}
+              <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
+                <Dumbbell className="w-4 h-4 text-[#ED0417]" />
+                <span className="font-barlow font-bold uppercase tracking-[0.24em] text-xs sm:text-[13px] text-white/90">
+                  WELCOME TO
+                </span>
+                <span className="h-[2px] w-16 sm:w-24 bg-gradient-to-r from-[#ED0417] via-[#ED0417]/70 to-transparent rounded-full ml-1" />
+              </div>
+
+              {/* Dominant Hero Headline */}
+              <div className="mb-3 sm:mb-4">
+                {/* Line 1: MOULD UP */}
+                <div className="flex items-baseline gap-2 relative mb-1 sm:mb-1.5">
+                  <h1 className="font-barlow font-black italic uppercase text-5xl sm:text-6xl md:text-7xl lg:text-[84px] tracking-tight leading-[0.92]">
+                    <span className="inline-block pr-2.5 sm:pr-3.5 text-transparent bg-clip-text bg-gradient-to-b from-white via-[#F0F0F0] to-[#B0B0B0] drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
+                      MOULD
+                    </span>{' '}
+                    <span className="inline-block pr-2.5 sm:pr-3.5 text-transparent bg-clip-text bg-gradient-to-r from-[#FF1A35] via-[#ED0417] to-[#B3061A] drop-shadow-[0_0_25px_rgba(237,4,23,0.65)]">
+                      UP
+                    </span>
+                  </h1>
+                </div>
+
+                {/* Line 2: BUILD YOUR BODY. */}
+                <div className="font-barlow font-black italic uppercase text-3xl sm:text-4xl md:text-5xl lg:text-[54px] tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-[#ECECEC] to-[#999999] leading-[0.98] drop-shadow-sm mb-1 sm:mb-1.5 pr-2">
+                  BUILD YOUR BODY.
+                </div>
+
+                {/* Line 3: SHAPE YOUR MIND. */}
+                <div className="font-barlow font-black italic uppercase text-3xl sm:text-4xl md:text-5xl lg:text-[54px] tracking-tight text-[#ED0417] drop-shadow-[0_0_25px_rgba(237,4,23,0.6)] leading-[0.98] pr-2">
+                  SHAPE YOUR MIND.
+                </div>
+              </div>
+
+              {/* Official Brand Statement */}
+              <p className="max-w-xl text-sm sm:text-base text-[#C5C7CA] font-inter leading-relaxed mb-5 sm:mb-6">
+                At <span className="font-bold text-white tracking-wide">MOULD UP</span>, we go beyond workouts. We help you build a stronger body, a sharper mindset, and a healthier, more disciplined lifestyle.
+              </p>
+
+              {/* Action Buttons Row */}
+              <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-5 sm:mb-6">
+                <Link
+                  to="/coaching"
+                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#ED0417] via-[#DE0822] to-[#B3061A] text-white text-xs sm:text-sm font-inter font-semibold shadow-[0_0_25px_rgba(237,4,23,0.5)] hover:shadow-[0_0_35px_rgba(237,4,23,0.75)] transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
+                >
+                  <span>Explore Coaching Plans</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => setStoryModalOpen(true)}
+                  className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-black/40 hover:bg-white/[0.08] text-white text-xs sm:text-sm font-inter font-medium border border-white/20 hover:border-white/40 backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <span className="w-5 h-5 rounded-full border border-white/50 flex items-center justify-center">
+                    <Play className="w-2.5 h-2.5 fill-white text-white ml-0.5" />
+                  </span>
+                  <span>Watch Our Story</span>
+                </button>
+              </div>
+
+              {/* 3 Feature Highlights in a Row (Matching Title Case Reference Design) */}
+              <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-1 max-w-lg w-full">
+                {/* Feature 1: Personalized Coaching */}
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#180406] border border-[#ED0417]/40 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(237,4,23,0.3)]">
+                    <Dumbbell className="w-4 h-4 text-[#ED0417]" />
+                  </div>
+                  <div>
+                    <div className="text-xs sm:text-sm font-bold text-white leading-tight font-inter">
+                      Personalized
+                    </div>
+                    <div className="text-[11px] sm:text-xs text-[#A6A6A6] leading-tight font-inter mt-0.5">
+                      Coaching
+                    </div>
+                  </div>
+                </div>
+
+                {/* Feature 2: Measurable Progress */}
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#180406] border border-[#ED0417]/40 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(237,4,23,0.3)]">
+                    <BarChart2 className="w-4 h-4 text-[#ED0417]" />
+                  </div>
+                  <div>
+                    <div className="text-xs sm:text-sm font-bold text-white leading-tight font-inter">
+                      Measurable
+                    </div>
+                    <div className="text-[11px] sm:text-xs text-[#A6A6A6] leading-tight font-inter mt-0.5">
+                      Progress
+                    </div>
+                  </div>
+                </div>
+
+                {/* Feature 3: Mindset Development */}
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#180406] border border-[#ED0417]/40 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(237,4,23,0.3)]">
+                    <Brain className="w-4 h-4 text-[#ED0417]" />
+                  </div>
+                  <div>
+                    <div className="text-xs sm:text-sm font-bold text-white leading-tight font-inter">
+                      Mindset
+                    </div>
+                    <div className="text-[11px] sm:text-xs text-[#A6A6A6] leading-tight font-inter mt-0.5">
+                      Development
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
+
+            {/* Right Column: Dynamic Art Frame (Clean on desktop so the background artwork shines through) */}
+            <div className="hidden lg:block lg:col-span-5 h-full min-h-[420px] pointer-events-none" />
           </div>
+        </div>
 
-          <h1 className="sr-only">MOULD UP - Build Your Body. Shape Your Mind.</h1>
+        {/* Floating Glassmorphic Stats Strip */}
+        <div className="relative z-10 w-full max-w-4xl mx-auto px-4 mt-3 sm:mt-4">
+          <div className="py-2.5 px-3.5 sm:py-3 sm:px-6 rounded-xl sm:rounded-2xl bg-[#0B0B0B]/85 backdrop-blur-xl border border-[#ED0417]/25 shadow-[0_12px_30px_rgba(0,0,0,0.85),0_0_20px_rgba(237,4,23,0.1)]">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 items-center">
+              {/* Stat 1: 1,500+ Transformations */}
+              <div className="flex items-center gap-2.5 sm:gap-3 px-1 sm:px-2">
+                <Users className="w-5 h-5 sm:w-6 sm:h-6 text-[#ED0417] shrink-0" strokeWidth={1.8} />
+                <div>
+                  <div className="font-barlow font-black text-xl sm:text-2xl text-white tracking-tight leading-none">
+                    1,500+
+                  </div>
+                  <div className="text-[10px] sm:text-[11px] text-[#8E8E93] font-medium tracking-wide mt-0.5">
+                    Transformations
+                  </div>
+                </div>
+              </div>
 
-          {/* Official Core Brand Statement */}
-          <p className="max-w-2xl text-sm sm:text-base lg:text-lg text-[#C5C7CA] font-inter leading-relaxed mb-6">
-            Your transformation begins with the right guidance, the right mindset, and the commitment to become stronger every day. <span className="text-white font-semibold">Precision engineering for human potential.</span>
-          </p>
+              {/* Stat 2: 10+ Years of Experience */}
+              <div className="flex items-center gap-2.5 sm:gap-3 px-1 sm:px-2">
+                <Trophy className="w-5 h-5 sm:w-6 sm:h-6 text-[#ED0417] shrink-0" strokeWidth={1.8} />
+                <div>
+                  <div className="font-barlow font-black text-xl sm:text-2xl text-white tracking-tight leading-none">
+                    10+
+                  </div>
+                  <div className="text-[10px] sm:text-[11px] text-[#8E8E93] font-medium tracking-wide mt-0.5">
+                    Years of Experience
+                  </div>
+                </div>
+              </div>
 
-          {/* Hero CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8 w-full sm:w-auto">
-            <Button
-              to="/coaching"
-              variant="primary"
-              size="md"
-              className="w-full sm:w-auto shadow-[0_0_25px_rgba(229,9,36,0.4)] hover:shadow-[0_0_35px_rgba(229,9,36,0.6)]"
-              icon={ArrowRight}
-            >
-              Explore Coaching Plans
-            </Button>
-            <a
-              href="https://wa.me/916282853207"
-              target="_blank"
-              rel="noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-barlow font-bold uppercase tracking-wider transition-colors shadow-[0_0_15px_rgba(16,185,129,0.3)]"
-            >
-              <span>WhatsApp Coach (+91 6282 853 207)</span>
-            </a>
-            <Button
-              to="/about"
-              variant="secondary"
-              size="md"
-              className="w-full sm:w-auto bg-white/[0.04] border-white/10 hover:border-white/20 hover:bg-white/[0.08]"
-              icon={Compass}
-              iconPosition="left"
-            >
-              Discover MOULD UP
-            </Button>
-          </div>
+              {/* Stat 3: 95% Client Success Rate */}
+              <div className="flex items-center gap-2.5 sm:gap-3 px-1 sm:px-2">
+                <Target className="w-5 h-5 sm:w-6 sm:h-6 text-[#ED0417] shrink-0" strokeWidth={1.8} />
+                <div>
+                  <div className="font-barlow font-black text-xl sm:text-2xl text-white tracking-tight leading-none">
+                    95%
+                  </div>
+                  <div className="text-[10px] sm:text-[11px] text-[#8E8E93] font-medium tracking-wide mt-0.5">
+                    Client Success Rate
+                  </div>
+                </div>
+              </div>
 
-          {/* High-Impact Glass Stat Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 w-full max-w-4xl pt-6 border-t border-white/[0.08]">
-            <div className="p-3 sm:p-4 rounded-xl bg-white/[0.03] backdrop-blur-md border border-white/[0.06] hover:border-[#E50924]/40 transition-all text-center">
-              <span className="block text-xl sm:text-2xl lg:text-3xl font-barlow font-extrabold text-white tracking-tight">
-                1,400+
-              </span>
-              <span className="text-[10px] sm:text-[11px] font-barlow font-bold uppercase tracking-wider text-[#A6A6A6] mt-0.5 block">
-                Lives Transformed
-              </span>
-            </div>
-            <div className="p-3 sm:p-4 rounded-xl bg-white/[0.03] backdrop-blur-md border border-white/[0.06] hover:border-[#E50924]/40 transition-all text-center">
-              <span className="block text-xl sm:text-2xl lg:text-3xl font-barlow font-extrabold text-[#E50924] tracking-tight drop-shadow-[0_0_15px_rgba(229,9,36,0.35)]">
-                98.4%
-              </span>
-              <span className="text-[10px] sm:text-[11px] font-barlow font-bold uppercase tracking-wider text-[#A6A6A6] mt-0.5 block">
-                Adherence Rate
-              </span>
-            </div>
-            <div className="p-3 sm:p-4 rounded-xl bg-white/[0.03] backdrop-blur-md border border-white/[0.06] hover:border-[#E50924]/40 transition-all text-center">
-              <span className="block text-xl sm:text-2xl lg:text-3xl font-barlow font-extrabold text-white tracking-tight">
-                5 TIERS
-              </span>
-              <span className="text-[10px] sm:text-[11px] font-barlow font-bold uppercase tracking-wider text-[#A6A6A6] mt-0.5 block">
-                Engineered Plans
-              </span>
-            </div>
-            <div className="p-3 sm:p-4 rounded-xl bg-white/[0.03] backdrop-blur-md border border-white/[0.06] hover:border-[#E50924]/40 transition-all text-center">
-              <span className="block text-xl sm:text-2xl lg:text-3xl font-barlow font-extrabold text-white tracking-tight">
-                100%
-              </span>
-              <span className="text-[10px] sm:text-[11px] font-barlow font-bold uppercase tracking-wider text-[#A6A6A6] mt-0.5 block">
-                Customized Protocol
-              </span>
+              {/* Stat 4: 24/7 Coach Support */}
+              <div className="flex items-center gap-2.5 sm:gap-3 px-1 sm:px-2">
+                <Heart className="w-5 h-5 sm:w-6 sm:h-6 text-[#ED0417] shrink-0" strokeWidth={1.8} />
+                <div>
+                  <div className="font-barlow font-black text-xl sm:text-2xl text-white tracking-tight leading-none">
+                    24/7
+                  </div>
+                  <div className="text-[10px] sm:text-[11px] text-[#8E8E93] font-medium tracking-wide mt-0.5">
+                    Coach Support
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+
+        {/* Scroll Indicator Chevron Button */}
+        <div className="relative z-10 flex justify-center mt-2 sm:mt-2.5">
+          <button
+            type="button"
+            onClick={handleScrollToNext}
+            className="w-7 h-7 rounded-full bg-black/60 border border-white/20 hover:border-[#ED0417] flex items-center justify-center text-white/70 hover:text-[#ED0417] transition-all hover:scale-110 shadow-[0_0_15px_rgba(0,0,0,0.8)] cursor-pointer outline-none group"
+            aria-label="Scroll to discover"
+          >
+            <ChevronDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform" />
+          </button>
+        </div>
       </section>
+
+      {/* Story Video / Documentary Modal */}
+      {storyModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl animate-fadeIn">
+          <div className="relative w-full max-w-3xl rounded-2xl bg-[#0B0B0B] border border-white/15 p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_40px_rgba(229,9,36,0.2)]">
+            <button
+              onClick={() => setStoryModalOpen(false)}
+              className="absolute top-4 right-4 p-2 rounded-full bg-white/[0.06] text-[#A6A6A6] hover:text-white hover:bg-white/[0.12] transition-colors"
+              aria-label="Close modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#E50924] shadow-[0_0_8px_#E50924]" />
+              <span className="text-xs font-barlow font-bold uppercase tracking-widest text-[#E50924]">
+                THE MOULD UP JOURNEY
+              </span>
+            </div>
+
+            <h3 className="text-2xl sm:text-3xl font-barlow font-bold uppercase tracking-tight text-white mb-4">
+              BUILD YOUR BODY. <span className="text-[#ED0417]">SHAPE YOUR MIND.</span>
+            </h3>
+
+            <div className="relative aspect-video rounded-xl overflow-hidden bg-black border border-white/10 mb-6 group">
+              <img
+                src="/mouldhero.png"
+                alt="MOULD UP Story"
+                className="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity"
+              />
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-t from-black via-black/40 to-transparent">
+                <div className="w-16 h-16 rounded-full bg-[#ED0417] text-white flex items-center justify-center shadow-[0_0_30px_rgba(237,4,23,0.6)] mb-3 group-hover:scale-110 transition-transform">
+                  <Play className="w-6 h-6 fill-white ml-1" />
+                </div>
+                <h4 className="font-barlow font-bold text-xl uppercase tracking-wide text-white">
+                  Coach Arjun & The MOULD UP Philosophy
+                </h4>
+                <p className="text-xs text-[#C5C7CA] max-w-md mt-1">
+                  10+ years of biomechanical research, real physique transformations, and elite athlete development.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-white/[0.08]">
+              <p className="text-xs text-[#8E8E93] leading-relaxed">
+                Ready to take control of your training and nutrition?
+              </p>
+              <div className="flex items-center gap-3 w-full sm:w-auto">
+                <Button
+                  to="/coaching"
+                  variant="primary"
+                  size="sm"
+                  onClick={() => setStoryModalOpen(false)}
+                  icon={ArrowRight}
+                  className="w-full sm:w-auto"
+                >
+                  Apply For Coaching
+                </Button>
+                <a
+                  href="https://wa.me/916282853207"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-barlow font-bold uppercase tracking-wider transition-colors"
+                >
+                  WhatsApp Coach
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ========================================================
           SECTION 1: BRAND INTRODUCTION & METHODOLOGY
@@ -488,18 +681,15 @@ export const Home = () => {
               </Button>
             </div>
 
-            {/* Right Column: Live BMI Quick Test */}
+            {/* Right Column: Calorie Calculator */}
             <div className="lg:col-span-7">
               <div className="mb-4">
-                <div className="inline-flex items-center gap-2 mb-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#E50924]"></span>
-                  <span className="text-xs font-barlow font-bold uppercase tracking-widest text-[#E50924]">
-                    INSTANT DIAGNOSTIC
-                  </span>
-                </div>
-                <h3 className="text-2xl font-barlow font-bold uppercase text-white">
-                  BMI CALCULATOR
+                <h3 className="text-2xl font-bold text-white">
+                  Calorie Calculator
                 </h3>
+                <p className="text-xs text-[#9aa1a9] mt-1">
+                  Find your real maintenance calories using your steps, job, training and body fat.
+                </p>
               </div>
               <BMICalculatorWidget compact={true} />
             </div>

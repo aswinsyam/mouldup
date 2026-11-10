@@ -93,3 +93,32 @@
 .specular-top {
   border-top: 1px solid rgba(197, 199, 202, 0.18);
 }
+
+/* Preloader Keyframe Animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-150%) skewX(-25deg);
+  }
+  50%, 100% {
+    transform: translateX(350%) skewX(-25deg);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.animate-light-sweep {
+  animation: lightSweep 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}

@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider } from './context/AuthContext';
 import { Layout } from './components/layout/Layout';
+import { Preloader } from './components/common/Preloader';
 
 // Pages
 import { Home } from './pages/Home';
@@ -31,6 +32,7 @@ export function App() {
   return (
     <AuthProvider>
       <CartProvider>
+        <Preloader />
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Layout />}>

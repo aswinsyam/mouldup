@@ -12,22 +12,12 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
           {/* Column 1: Brand & Tagline */}
           <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center gap-3 group mb-4">
-              <div className="relative w-10 h-10 rounded-full overflow-hidden ring-1 ring-[#292929] group-hover:ring-[#E50924] transition-all bg-[#0B0B0B]">
-                <img
-                  src="/mould-up-logo.jpg"
-                  alt="MOULD UP Logo"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="flex items-baseline tracking-wider">
-                <span className="font-barlow text-3xl font-extrabold uppercase text-[#E5E2E1] tracking-widest">
-                  MOULD
-                </span>
-                <span className="font-barlow text-3xl font-extrabold uppercase text-[#E50924] ml-1 tracking-widest">
-                  UP
-                </span>
-              </div>
+            <Link to="/" className="inline-block group mb-4">
+              <img
+                src="/log.png"
+                alt="MOULD UP Logo"
+                className="h-10 sm:h-11 w-auto object-contain filter drop-shadow-[0_2px_12px_rgba(237,4,23,0.35)] group-hover:scale-105 transition-transform"
+              />
             </Link>
 
             <p className="font-barlow font-bold text-sm tracking-widest text-[#E50924] uppercase mb-3">
