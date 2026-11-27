@@ -1,115 +1,85 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ShoppingCart, Star, ArrowRight, Check } from 'lucide-react';
-import { formatINR } from '../../utils/currency';
-import { useCart } from '../../context/CartContext';
-import { Button } from '../common/Button';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Star,
+  ArrowRight,
+  Dumbbell,
+  Apple,
+  Brain,
+  Compass,
+  Layers,
+  BookOpen,
+} from 'lucide-react';
+
+const getCategoryIcon = (category) => {
+  switch (category?.toLowerCase()) {
+    case 'hypertrophy':
+      return <Dumbbell className="w-5 h-5 text-[#ED0417]" />;
+    case 'nutrition':
+      return <Apple className="w-5 h-5 text-[#ED0417]" />;
+    case 'mindset':
+      return <Brain className="w-5 h-5 text-[#ED0417]" />;
+    case 'foundations':
+      return <Compass className="w-5 h-5 text-[#ED0417]" />;
+    case 'mobility & form':
+    case 'mobility':
+      return <Layers className="w-5 h-5 text-[#ED0417]" />;
+    default:
+      return <BookOpen className="w-5 h-5 text-[#ED0417]" />;
+  }
+};
 
 export const EbookCard = ({ ebook }) => {
-  const { addToCart } = useCart();
-  const navigate = useNavigate();
-  const [added, setAdded] = useState(false);
-
-  const handleAddToCart = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    addToCart(ebook);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
-  };
-
-  const handleBuyNow = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    addToCart(ebook);
-    navigate('/checkout');
-  };
-
   return (
-    <div className="flex flex-col justify-between rounded bg-[#111111] border border-[#292929] overflow-hidden group hover:border-[#C5C7CA]/40 transition-all duration-300">
+    <Link
+      to={`/ebooks/${ebook.slug}`}
+      className="group rounded-2xl bg-[#121216] border border-[#222228] overflow-hidden hover:border-[#ED0417]/50 hover:shadow-[0_14px_35px_rgba(0,0,0,0.85),0_0_20px_rgba(237,4,23,0.18)] transition-all duration-300 flex flex-col"
+    >
       {/* Cover Image */}
-      <Link to={`/ebooks/${ebook.slug}`} className="block relative aspect-[4/3] bg-[#0E0E0E] overflow-hidden">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#0A0A0C]">
         <img
           src={ebook.coverImage}
           alt={ebook.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
         />
-        <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-[#292929] text-[10px] font-barlow font-bold uppercase text-[#E50924]">
+
+        {/* Category Pill Top Left */}
+        <div className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#ED0417] text-white text-[10px] sm:text-[11px] font-barlow font-bold uppercase tracking-wider shadow-md">
           {ebook.category}
         </div>
-        <div className="absolute top-3 right-3 px-2 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-[#292929] text-[10px] font-barlow font-bold uppercase text-white flex items-center gap-1">
+
+        {/* Rating Pill Top Right */}
+        <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-white text-[10px] sm:text-[11px] font-barlow font-bold flex items-center gap-1.5 shadow-md">
           <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
-          <span>{ebook.rating}</span>
-        </div>
-      </Link>
-
-      {/* Body Details */}
-      <div className="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <Link to={`/ebooks/${ebook.slug}`}>
-            <h4 className="text-lg font-barlow font-bold uppercase text-white tracking-wide hover:text-[#E50924] transition-colors line-clamp-1 mb-2">
-              {ebook.title}
-            </h4>
-          </Link>
-
-          <p className="text-xs text-[#A6A6A6] line-clamp-2 leading-relaxed mb-4">
-            {ebook.tagline || ebook.description}
-          </p>
-
-          <div className="flex items-center gap-3 text-[11px] text-[#A6A6A6] font-barlow uppercase mb-4">
-            <span>{ebook.pages} Pages</span>
-            <span>•</span>
-            <span className="text-[#C5C7CA]">{ebook.format.split('+')[0]}</span>
-          </div>
-        </div>
-
-        {/* Pricing and Action Buttons */}
-        <div>
-          <div className="p-3 rounded bg-[#0B0B0B] border border-[#292929] flex items-baseline justify-between mb-4">
-            <div>
-              <span className="text-2xl font-barlow font-extrabold text-white">
-                {formatINR(ebook.price)}
-              </span>
-              {ebook.originalPrice && (
-                <span className="text-xs text-[#A6A6A6] line-through ml-2">
-                  {formatINR(ebook.originalPrice)}
-                </span>
-              )}
-            </div>
-            <span className="text-[10px] text-[#E50924] font-barlow font-bold uppercase tracking-wider">
-              Digital Instant Download
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              onClick={handleAddToCart}
-              className={`py-2 px-3 rounded text-xs font-barlow font-bold uppercase tracking-wider border transition-all flex items-center justify-center gap-1.5 ${
-                added
-                  ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400'
-                  : 'bg-[#171717] border-[#292929] text-[#C5C7CA] hover:border-[#C5C7CA] hover:text-white'
-              }`}
-            >
-              {added ? (
-                <>
-                  <Check className="w-3.5 h-3.5" />
-                  <span>Added!</span>
-                </>
-              ) : (
-                <>
-                  <ShoppingCart className="w-3.5 h-3.5" />
-                  <span>Add to Cart</span>
-                </>
-              )}
-            </button>
-
-            <Button onClick={handleBuyNow} variant="primary" size="sm" className="w-full text-xs">
-              Buy Now
-            </Button>
-          </div>
+          <span>{Number(ebook.rating).toFixed(1)}</span>
         </div>
       </div>
-    </div>
+
+      {/* Body Info Bar */}
+      <div className="p-4 sm:p-4.5 bg-[#121216] flex items-center justify-between gap-3 border-t border-[#1C1C22]">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
+          {/* Rounded Red Icon Box */}
+          <div className="w-10 h-10 rounded-xl bg-[#ED0417]/15 border border-[#ED0417]/25 flex items-center justify-center shrink-0">
+            {getCategoryIcon(ebook.category)}
+          </div>
+
+          {/* Title & Subtitle */}
+          <div className="min-w-0 flex-1">
+            <h3 className="font-barlow font-bold text-sm sm:text-base text-white uppercase tracking-wide group-hover:text-[#ED0417] transition-colors truncate">
+              {ebook.title}
+            </h3>
+            <p className="text-[11px] sm:text-xs text-[#8E8E93] font-inter line-clamp-2 leading-relaxed mt-0.5">
+              {ebook.tagline || ebook.description}
+            </p>
+          </div>
+        </div>
+
+        {/* Circular Arrow Button */}
+        <div className="w-9 h-9 rounded-full bg-[#ED0417]/15 border border-[#ED0417]/35 text-[#ED0417] group-hover:bg-[#ED0417] group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-300 shadow-[0_0_12px_rgba(237,4,23,0.15)]">
+          <ArrowRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
+        </div>
+      </div>
+    </Link>
   );
 };

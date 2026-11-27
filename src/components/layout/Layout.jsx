@@ -17,7 +17,7 @@ export const Layout = () => {
   return (
     <div className="min-h-screen bg-[#050505] text-[#FFFFFF] flex flex-col font-inter selection:bg-[#ED0417] selection:text-white">
       <Header />
-      <main className={`flex-1 ${pathname === '/' ? '' : 'pt-20'}`}>
+      <main className={`flex-1 ${pathname === '/' || pathname === '/ebooks' ? '' : 'pt-20'}`}>
         <Outlet />
       </main>
       <Footer />
