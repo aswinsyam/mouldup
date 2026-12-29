@@ -29,12 +29,14 @@ export const Ebooks = () => {
   const [selectedCategory, setSelectedCategory] = useState('All E-Books');
   const [sortBy, setSortBy] = useState('popular'); // 'popular' | 'rating' | 'price-low' | 'price-high'
 
+  const query = searchQuery.trim().toLowerCase();
+
   const filteredEbooks = ebooksData
     .filter((ebook) => {
       const matchesSearch =
-        ebook.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        ebook.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        ebook.tagline.toLowerCase().includes(searchQuery.toLowerCase());
+        ebook.title.toLowerCase().includes(query) ||
+        ebook.description.toLowerCase().includes(query) ||
+        ebook.tagline.toLowerCase().includes(query);
 
       const matchesCat =
         selectedCategory === 'All E-Books' || ebook.category === selectedCategory;

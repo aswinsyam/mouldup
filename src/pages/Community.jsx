@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
-import { SectionHeading } from '../components/common/SectionHeading';
 import { ProfileCard } from '../components/community/ProfileCard';
 import { communityProfiles, communityRoles } from '../data/communityProfiles';
 import { useAuth } from '../context/AuthContext';
 import { checkMembershipEligibility } from '../utils/membership';
-import { Users, Lock, Unlock, ShieldAlert, Sparkles, Filter } from 'lucide-react';
-import { Button } from '../components/common/Button';
+import { Users, Lock, Unlock, ShieldAlert } from 'lucide-react';
 
 export const Community = () => {
   const { user, toggleMembershipDemo } = useAuth();

@@ -1,11 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, TrendingDown, Award } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Badge } from '../common/Badge';
 
 export const TransformationCard = ({ item }) => {
-  const [viewState, setViewState] = useState('both'); // 'both' | 'before' | 'after'
-
   return (
     <div className="flex flex-col justify-between rounded bg-[#111111] border border-[#292929] overflow-hidden group hover:border-[#C5C7CA]/40 transition-all duration-300">
       {/* Top Specular Line */}

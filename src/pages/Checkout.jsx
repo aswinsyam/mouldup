@@ -4,7 +4,7 @@ import { useCart } from '../context/CartContext';
 import { formatINR } from '../utils/currency';
 import { validateEmail, validatePhone } from '../utils/validation';
 import { Button } from '../components/common/Button';
-import { ShieldCheck, AlertCircle, ArrowLeft, Lock, CreditCard, Smartphone, Building } from 'lucide-react';
+import { ShieldCheck, ArrowLeft, CreditCard, Smartphone, Building } from 'lucide-react';
 
 export const Checkout = () => {
   const { cartItems, subtotal, tax, total, clearCart } = useCart();
@@ -62,7 +62,11 @@ export const Checkout = () => {
       newErrors.phone = 'Please enter a valid 10-digit number.';
     }
     if (!formData.city.trim()) newErrors.city = 'City is required.';
-    if (!formData.pincode.trim()) newErrors.pincode = 'Pincode is required.';
+    if (!formData.pincode.trim()) {
+      newErrors.pincode = 'Pincode is required.';
+    } else if (!/^\d{6}$/.test(formData.pincode.trim())) {
+      newErrors.pincode = 'Please enter a valid 6-digit pincode.';
+    }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -75,9 +79,15 @@ export const Checkout = () => {
 
     // Demonstration checkout simulation
     setTimeout(() => {
+      const orderId = `MOULD-${Math.floor(100000 + Math.random() * 900000)}`;
       const orderSummary = {
-        orderId: `MOULD-${Math.floor(100000 + Math.random() * 900000)}`,
-        customer: formData,
+        orderId,
+        // Only the fields needed for the receipt and digital delivery are
+        // persisted; full shipping address is intentionally not stored.
+        customer: {
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+        },
         items: cartItems,
         total: total,
         date: new Date().toLocaleDateString('en-IN', {
@@ -87,8 +97,13 @@ export const Checkout = () => {
         }),
       };
 
-      // Store temporary demonstration receipt
-      sessionStorage.setItem('mould_last_order', JSON.stringify(orderSummary));
+      try {
+        // Store temporary demonstration receipt
+        sessionStorage.setItem('mould_last_order', JSON.stringify(orderSummary));
+      } catch (error) {
+        console.error('Failed to store order receipt', error);
+      }
+
       clearCart();
       setLoading(false);
       navigate('/order-success');

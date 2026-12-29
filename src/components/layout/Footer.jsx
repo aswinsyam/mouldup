@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Shield, Award, Heart, MessageCircle } from 'lucide-react';
+import { Shield, MessageCircle } from 'lucide-react';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 export const Footer = () => {
   return (
@@ -32,7 +34,7 @@ export const Footer = () => {
               <a
                 href="https://instagram.com"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="w-9 h-9 rounded bg-[#111111] border border-[#292929] flex items-center justify-center text-[#C5C7CA] hover:text-white hover:border-[#E50924] transition-colors"
                 aria-label="Instagram"
               >
@@ -41,7 +43,7 @@ export const Footer = () => {
               <a
                 href="https://youtube.com"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="w-9 h-9 rounded bg-[#111111] border border-[#292929] flex items-center justify-center text-[#C5C7CA] hover:text-white hover:border-[#E50924] transition-colors"
                 aria-label="YouTube"
               >
@@ -50,7 +52,7 @@ export const Footer = () => {
               <a
                 href="https://wa.me/916282853207"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="w-9 h-9 rounded bg-[#111111] border border-[#292929] flex items-center justify-center text-[#C5C7CA] hover:text-emerald-400 hover:border-emerald-500 transition-colors"
                 aria-label="WhatsApp (+91 6282 853 207)"
                 title="Chat with Coach Arjun on WhatsApp (+91 6282 853 207)"
@@ -64,7 +66,7 @@ export const Footer = () => {
               <a
                 href="https://wa.me/916282853207"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1.5 mt-1"
               >
                 <span>WhatsApp: +91 6282 853 207</span>
@@ -197,7 +199,7 @@ export const Footer = () => {
 
         {/* Bottom Legal & Copyright Bar */}
         <div className="mt-8 pt-8 border-t border-[#292929] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#A6A6A6]">
-          <p>© {new Date().getFullYear()} MOULD UP. All rights reserved. Precision Fitness Architecture.</p>
+          <p>© {CURRENT_YEAR} MOULD UP. All rights reserved. Precision Fitness Architecture.</p>
 
           <div className="flex flex-wrap items-center gap-6">
             <Link to="/contact" className="hover:text-white transition-colors">

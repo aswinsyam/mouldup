@@ -1,26 +1,18 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { readCart, writeCart } from '../utils/cartStorage';
 
 const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState(() => {
-    try {
-      const saved = localStorage.getItem('mould_up_cart');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [cartItems, setCartItems] = useState(readCart);
 
   useEffect(() => {
-    try {
-      localStorage.setItem('mould_up_cart', JSON.stringify(cartItems));
-    } catch (e) {
-      console.error('Failed to save cart to localStorage', e);
-    }
+    writeCart(cartItems);
   }, [cartItems]);
 
   const addToCart = (product) => {
+    if (!product || product.id === undefined || product.id === null) return;
+
     setCartItems((prev) => {
       const existing = prev.find((item) => item.id === product.id);
       if (existing) {

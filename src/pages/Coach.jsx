@@ -1,17 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  Award,
-  ShieldCheck,
-  CheckCircle2,
-  Video,
-  MessageSquare,
-  TrendingUp,
-  Anchor,
-  Clock,
-  Dumbbell
-} from 'lucide-react';
+import { ArrowRight, ShieldCheck, MessageSquare, Dumbbell } from 'lucide-react';
 import { coachProfile } from '../data/coach';
 import { Button } from '../components/common/Button';
 import { SectionHeading } from '../components/common/SectionHeading';
@@ -89,7 +77,7 @@ export const Coach = () => {
                 <a
                   href={coachProfile.whatsappUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-barlow font-bold uppercase tracking-wider transition-colors shadow-[0_0_15px_rgba(16,185,129,0.3)]"
                 >
                   <MessageSquare className="w-4 h-4" />
@@ -219,7 +207,7 @@ export const Coach = () => {
             <a
               href={coachProfile.whatsappUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-barlow font-bold uppercase tracking-wider transition-colors shadow-[0_0_20px_rgba(16,185,129,0.35)]"
             >
               <MessageSquare className="w-4 h-4" />

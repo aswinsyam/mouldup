@@ -1,25 +1,23 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { MessageSquare, X } from 'lucide-react';
 import { FAQAssistant } from './FAQAssistant';
 
 export const FloatingFAQ = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [visible, setVisible] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const isHome = location.pathname === '/';
 
+  // Only the home page hides the assistant until the user scrolls past the hero.
   useEffect(() => {
-    if (location.pathname === '/') {
-      const handleScroll = () => {
-        setVisible(window.scrollY > 350);
-      };
-      handleScroll();
-      window.addEventListener('scroll', handleScroll);
-      return () => window.removeEventListener('scroll', handleScroll);
-    } else {
-      setVisible(true);
-    }
-  }, [location.pathname]);
+    const handleScroll = () => setScrolled(window.scrollY > 350);
+    if (!isHome) return;
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isHome]);
+
+  const visible = !isHome || scrolled;
 
   if (!visible) return null;
 

@@ -1,8 +1,7 @@
 import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { articlesData } from '../data/resources';
-import { ArrowLeft, Clock, User, Tag, ArrowRight, Share2, BookOpen } from 'lucide-react';
-import { Button } from '../components/common/Button';
+import { ArrowLeft, Clock, User, Tag, ArrowRight } from 'lucide-react';
 
 export const ArticleDetails = () => {
   const { slug } = useParams();

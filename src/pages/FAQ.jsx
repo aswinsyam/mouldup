@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { SectionHeading } from '../components/common/SectionHeading';
 import { FAQAssistant } from '../components/faq/FAQAssistant';
 import { faqData } from '../data/faq';
-import { HelpCircle, ChevronDown, ChevronUp, Search, MessageSquare, ArrowRight } from 'lucide-react';
+import { HelpCircle, ChevronDown, ChevronUp, Search, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/common/Button';
 
@@ -17,10 +16,12 @@ export const FAQ = () => {
     setOpenId(openId === id ? null : id);
   };
 
+  const term = search.trim().toLowerCase();
+
   const filteredFaqs = faqData.filter((item) => {
     const matchesSearch =
-      item.question.toLowerCase().includes(search.toLowerCase()) ||
-      item.answer.toLowerCase().includes(search.toLowerCase());
+      item.question.toLowerCase().includes(term) ||
+      item.answer.toLowerCase().includes(term);
     const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
     return matchesSearch && matchesCat;
   });

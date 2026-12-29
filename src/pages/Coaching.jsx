@@ -4,7 +4,7 @@ import { PlanCard } from '../components/coaching/PlanCard';
 import { PlanComparison } from '../components/coaching/PlanComparison';
 import { EnrollmentModal } from '../components/coaching/EnrollmentModal';
 import { coachingPlans } from '../data/coachingPlans';
-import { ShieldCheck, HelpCircle, ArrowRight, Zap, Award } from 'lucide-react';
+import { ShieldCheck, HelpCircle, Zap, Award } from 'lucide-react';
 import { Button } from '../components/common/Button';
 
 export const Coaching = () => {

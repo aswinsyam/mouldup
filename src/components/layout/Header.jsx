@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, Link, useLocation } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';
 
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,10 +14,6 @@ export const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname]);
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -65,7 +60,10 @@ export const Header = () => {
             <NavLink
               key={link.path}
               to={link.path}
-              onClick={link.path === '/' ? handleHomeClick : undefined}
+              onClick={() => {
+  setMobileMenuOpen(false);
+  if (link.path === '/') handleHomeClick();
+}}
               className={({ isActive }) =>
                 `whitespace-nowrap px-3 py-1.5 rounded-full text-[13px] 2xl:text-sm font-inter font-medium transition-all duration-200 outline-none flex items-center gap-1.5 select-none ${
                   isActive
@@ -118,7 +116,10 @@ export const Header = () => {
               <NavLink
                 key={link.path}
                 to={link.path}
-                onClick={link.path === '/' ? handleHomeClick : undefined}
+                onClick={() => {
+  setMobileMenuOpen(false);
+  if (link.path === '/') handleHomeClick();
+}}
                 className={({ isActive }) =>
                   `px-4 py-2.5 rounded-xl text-sm font-barlow font-bold uppercase tracking-wider transition-all flex items-center justify-between outline-none ${
                     isActive

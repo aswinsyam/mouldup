@@ -98,7 +98,7 @@ export const EnrollmentModal = ({ isOpen, onClose, selectedPlan }) => {
             </div>
             <div className="flex justify-between">
               <span>Coach Direct WhatsApp:</span>
-              <a href="https://wa.me/916282853207" target="_blank" rel="noreferrer" className="text-emerald-400 font-bold hover:underline">+91 6282 853 207</a>
+              <a href="https://wa.me/916282853207" target="_blank" rel="noopener noreferrer" className="text-emerald-400 font-bold hover:underline">+91 6282 853 207</a>
             </div>
             <div className="flex justify-between">
               <span>Next Step:</span>

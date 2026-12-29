@@ -2,19 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  ShieldCheck,
   Flame,
-  Award,
   Dumbbell,
   Apple,
   Clock,
-  CheckCircle2,
   Users,
-  Compass,
-  FileText,
-  Star,
-  Activity,
-  Bot,
   BarChart2,
   Brain,
   Play,
@@ -22,8 +14,7 @@ import {
   Target,
   Heart,
   ChevronDown,
-  X,
-  Sparkles
+  X
 } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { SectionHeading } from '../components/common/SectionHeading';
@@ -325,7 +316,7 @@ export const Home = () => {
                 <a
                   href="https://wa.me/916282853207"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-barlow font-bold uppercase tracking-wider transition-colors"
                 >
                   WhatsApp Coach
@@ -524,7 +515,7 @@ export const Home = () => {
                 <a
                   href={coachProfile.whatsappUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-barlow font-bold uppercase tracking-wider transition-colors shadow-[0_0_15px_rgba(16,185,129,0.3)]"
                 >
                   <span>WhatsApp Coach (+91 6282 853 207)</span>

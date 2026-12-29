@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Lock, MessageSquare, Award, MapPin, CheckCircle2, ShieldCheck, UserCheck } from 'lucide-react';
+import { Lock, MessageSquare, Award, MapPin, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { checkMembershipEligibility } from '../../utils/membership';
 import { Button } from '../common/Button';

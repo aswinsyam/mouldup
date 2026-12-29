@@ -6,7 +6,7 @@ export const validateEmail = (email) => {
 
 export const validatePhone = (phone) => {
   if (!phone) return true; // optional in some forms
-  const cleaned = phone.replace(/[\s\-\(\)\+]/g, '');
+  const cleaned = phone.replace(/[\s()+-]/g, '');
   return cleaned.length >= 10 && /^\d+$/.test(cleaned);
 };
 

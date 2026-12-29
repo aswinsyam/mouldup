@@ -4,7 +4,7 @@ import { transformationsData } from '../data/transformations';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 import { TransformationCard } from '../components/transformations/TransformationCard';
-import { ArrowLeft, ArrowRight, ShieldCheck, CheckCircle2, Trophy, Clock, Target } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 export const TransformationDetails = () => {
   const { id } = useParams();

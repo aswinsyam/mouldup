@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { articlesData, articleCategories } from '../data/resources';
-import { SectionHeading } from '../components/common/SectionHeading';
-import { BookOpen, Search, Clock, ArrowRight, User } from 'lucide-react';
-import { Button } from '../components/common/Button';
+import { BookOpen, Search, Clock, ArrowRight } from 'lucide-react';
 
 export const Resources = () => {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All Articles');
 
+  const term = search.trim().toLowerCase();
+
   const filteredArticles = articlesData.filter((article) => {
     const matchesSearch =
-      article.title.toLowerCase().includes(search.toLowerCase()) ||
-      article.excerpt.toLowerCase().includes(search.toLowerCase());
+      article.title.toLowerCase().includes(term) ||
+      article.excerpt.toLowerCase().includes(term);
     const matchesCat =
       selectedCategory === 'All Articles' || article.category === selectedCategory;
     return matchesSearch && matchesCat;

@@ -1,6 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Check, X, Shield, Dumbbell, Apple, HeartHandshake, Eye, Target, Compass } from 'lucide-react';
+import { ArrowRight, Check, Eye, Target } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { SectionHeading } from '../components/common/SectionHeading';
 

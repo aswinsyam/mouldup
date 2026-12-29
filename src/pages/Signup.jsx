@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { validateEmail, validatePhone } from '../utils/validation';
 import { Button } from '../components/common/Button';
-import { Lock, Mail, User, Phone, Eye, EyeOff, AlertCircle, ArrowRight, CheckSquare, Square } from 'lucide-react';
+import { Mail, User, Phone, ArrowRight } from 'lucide-react';
 
 export const Signup = () => {
   const [formData, setFormData] = useState({
@@ -15,7 +15,6 @@ export const Signup = () => {
     acceptTerms: false,
   });
 
-  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
@@ -150,7 +149,7 @@ export const Signup = () => {
               </label>
               <div className="relative">
                 <input
-                  type={showPassword ? 'text' : 'password'}
+                  type="password"
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
@@ -169,7 +168,7 @@ export const Signup = () => {
               </label>
               <div className="relative">
                 <input
-                  type={showPassword ? 'text' : 'password'}
+                  type="password"
                   name="confirmPassword"
                   value={formData.confirmPassword}
                   onChange={handleChange}

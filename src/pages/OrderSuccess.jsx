@@ -1,22 +1,23 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { CheckCircle2, ShieldAlert, ArrowRight, Download, BookOpen, Home } from 'lucide-react';
+import React, { useState } from 'react';
+import { CheckCircle2, ShieldAlert, BookOpen, Home } from 'lucide-react';
 import { formatINR } from '../utils/currency';
+import { createOrderReference, readLastOrder } from '../utils/orderStorage';
 import { Button } from '../components/common/Button';
 
 export const OrderSuccess = () => {
-  const [order, setOrder] = useState(null);
+  // Read once on mount and derive a stable reference. The reference never
+  // changes on re-renders and is never generated during render output.
+  const [receipt] = useState(() => {
+    const order = readLastOrder();
+    const reference =
+      order && typeof order.orderId === 'string' && order.orderId.trim()
+        ? order.orderId
+        : createOrderReference();
 
-  useEffect(() => {
-    try {
-      const data = sessionStorage.getItem('mould_last_order');
-      if (data) {
-        setOrder(JSON.parse(data));
-      }
-    } catch (e) {
-      console.error(e);
-    }
-  }, []);
+    return { order, reference };
+  });
+
+  const { order, reference } = receipt;
 
   return (
     <div className="w-full bg-[#050505] min-h-[80vh] py-16 flex items-center justify-center">
@@ -42,11 +43,13 @@ export const OrderSuccess = () => {
           <div className="p-5 rounded bg-[#0B0B0B] border border-[#292929] text-left mb-6 space-y-3 text-xs">
             <div className="flex justify-between border-b border-[#292929] pb-2">
               <span className="text-[#A6A6A6]">Order Reference:</span>
-              <span className="text-white font-mono font-bold">{order.orderId}</span>
+              <span className="text-white font-mono font-bold">{reference}</span>
             </div>
             <div className="flex justify-between border-b border-[#292929] pb-2">
               <span className="text-[#A6A6A6]">Customer:</span>
-              <span className="text-white font-semibold">{order.customer?.name} ({order.customer?.email})</span>
+              <span className="text-white font-semibold">
+                {order.customer?.name} ({order.customer?.email})
+              </span>
             </div>
             <div className="flex justify-between border-b border-[#292929] pb-2">
               <span className="text-[#A6A6A6]">Order Date:</span>
@@ -54,7 +57,9 @@ export const OrderSuccess = () => {
             </div>
             <div className="flex justify-between border-b border-[#292929] pb-2">
               <span className="text-[#A6A6A6]">Total Paid (Simulated):</span>
-              <span className="text-[#E50924] font-barlow font-bold text-base">{formatINR(order.total)}</span>
+              <span className="text-[#E50924] font-barlow font-bold text-base">
+                {formatINR(order.total)}
+              </span>
             </div>
 
             <div className="pt-2">
@@ -62,7 +67,7 @@ export const OrderSuccess = () => {
                 Purchased Digital Deliverables:
               </span>
               <ul className="space-y-1.5">
-                {order.items?.map((item) => (
+                {order.items.map((item) => (
                   <li key={item.id} className="flex justify-between text-xs text-[#E5E2E1]">
                     <span>• {item.title} (x{item.quantity})</span>
                     <span className="text-emerald-400 font-semibold">[Demo Download Ready]</span>
@@ -73,7 +78,7 @@ export const OrderSuccess = () => {
           </div>
         ) : (
           <div className="p-4 rounded bg-[#0B0B0B] border border-[#292929] mb-6 text-xs text-[#C5C7CA]">
-            <span>Order Reference: MOULD-{Math.floor(100000 + Math.random() * 900000)} • Status: Simulated Paid</span>
+            <span>Order Reference: {reference} • Status: Simulated Paid</span>
           </div>
         )}
 

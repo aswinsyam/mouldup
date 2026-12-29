@@ -11,11 +11,7 @@ import {
   Check,
   Star,
   FileText,
-  ShieldCheck,
-  Download,
-  Users,
-  Sparkles,
-  ArrowRight
+  Users
 } from 'lucide-react';
 
 export const EbookDetails = () => {

@@ -78,7 +78,7 @@ export const calculateBMI = ({ heightValue, heightUnit, weightValue, weightUnit,
   const minScale = 15;
   const maxScale = 35;
   const clampedBMI = Math.max(minScale, Math.min(maxScale, bmi));
-  const scalePercent = ((clampedBMI - minScale) / (maxScale - minScale)) * 100;
+  const scalePercent = Math.round((((clampedBMI - minScale) / (maxScale - minScale)) * 100) * 100) / 100;
 
   return {
     bmi: bmi.toFixed(1),

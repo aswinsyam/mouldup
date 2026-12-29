@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { SectionHeading } from '../components/common/SectionHeading';
 import { TransformationCard } from '../components/transformations/TransformationCard';
 import { transformationsData, transformationCategories } from '../data/transformations';
 import { Button } from '../components/common/Button';
-import { ArrowRight, ShieldCheck, Trophy, Sparkles } from 'lucide-react';
+import { ArrowRight, Trophy } from 'lucide-react';
 
 export const Transformations = () => {
   const [activeCategory, setActiveCategory] = useState('All Stories');

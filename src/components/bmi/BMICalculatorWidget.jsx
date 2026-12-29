@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { calculateTDEE, WA_COACH_NUMBER } from '../../utils/calorieCalculator';
 import {
   User,
@@ -9,36 +9,58 @@ import {
   Info,
   Clock,
   Footprints,
-  Flame,
-  Target,
-  TrendingUp,
-  ShieldCheck,
   Lock,
   MessageCircle,
   ChevronDown,
-  ChevronUp,
 } from 'lucide-react';
 
+const DEFAULT_INPUTS = {
+  sex: 'm',
+  age: '28',
+  heightCm: '172',
+  weightKg: '78',
+  bodyFat: '',
+  jobFactor: '1.20',
+  steps: '8000',
+  sits3h: false,
+  met: '4.5',
+  sessionsPerWeek: '4',
+  minutesPerSession: '60',
+  surplusBase: '0.07',
+  isMedicalBlocked: false,
+};
+
 export const BMICalculatorWidget = () => {
-  // Inputs
-  const [sex, setSex] = useState('m');
-  const [age, setAge] = useState('28');
-  const [heightCm, setHeightCm] = useState('172');
-  const [weightKg, setWeightKg] = useState('78');
-  const [bodyFat, setBodyFat] = useState('');
-  const [jobFactor, setJobFactor] = useState('1.20');
-  const [steps, setSteps] = useState('8000');
-  const [sits3h, setSits3h] = useState(false);
-  const [met, setMet] = useState('4.5');
-  const [sessionsPerWeek, setSessionsPerWeek] = useState('4');
-  const [minutesPerSession, setMinutesPerSession] = useState('60');
-  const [surplusBase, setSurplusBase] = useState('0.07');
-  const [isMedicalBlocked, setIsMedicalBlocked] = useState(false);
+  // Inputs (seeded from defaults so the mount calculation is reproducible)
+  const [sex, setSex] = useState(DEFAULT_INPUTS.sex);
+  const [age, setAge] = useState(DEFAULT_INPUTS.age);
+  const [heightCm, setHeightCm] = useState(DEFAULT_INPUTS.heightCm);
+  const [weightKg, setWeightKg] = useState(DEFAULT_INPUTS.weightKg);
+  const [bodyFat, setBodyFat] = useState(DEFAULT_INPUTS.bodyFat);
+  const [jobFactor, setJobFactor] = useState(DEFAULT_INPUTS.jobFactor);
+  const [steps, setSteps] = useState(DEFAULT_INPUTS.steps);
+  const [sits3h, setSits3h] = useState(DEFAULT_INPUTS.sits3h);
+  const [met, setMet] = useState(DEFAULT_INPUTS.met);
+  const [sessionsPerWeek, setSessionsPerWeek] = useState(
+    DEFAULT_INPUTS.sessionsPerWeek
+  );
+  const [minutesPerSession, setMinutesPerSession] = useState(
+    DEFAULT_INPUTS.minutesPerSession
+  );
+  const [surplusBase, setSurplusBase] = useState(DEFAULT_INPUTS.surplusBase);
+  const [isMedicalBlocked, setIsMedicalBlocked] = useState(
+    DEFAULT_INPUTS.isMedicalBlocked
+  );
 
   // Results & Errors
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState('');
-  const [showFormulaDetails, setShowFormulaDetails] = useState(false);
+  const [result, setResult] = useState(() => {
+    const initial = calculateTDEE(DEFAULT_INPUTS);
+    return initial.error ? null : initial;
+  });
+  const [error, setError] = useState(() => {
+    const initial = calculateTDEE(DEFAULT_INPUTS);
+    return initial.error ? initial.error : '';
+  });
   const resultRef = useRef(null);
 
   const runCalculation = (scrollToResult = false) => {
@@ -73,11 +95,6 @@ export const BMICalculatorWidget = () => {
       }
     }
   };
-
-  // Initial calculation on mount
-  useEffect(() => {
-    runCalculation(false);
-  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const LOADING_STEPS = [
   'FORGING DISCIPLINE...',
@@ -12,8 +12,18 @@ export const Preloader = () => {
   const [statusText, setStatusText] = useState(LOADING_STEPS[0]);
   const [isFading, setIsFading] = useState(false);
   const [isMounted, setIsMounted] = useState(true);
+  const timeoutsRef = useRef([]);
 
   useEffect(() => {
+    const scheduleTimeout = (callback, delay) => {
+      const id = setTimeout(() => {
+        timeoutsRef.current = timeoutsRef.current.filter((timeoutId) => timeoutId !== id);
+        callback();
+      }, delay);
+      timeoutsRef.current.push(id);
+      return id;
+    };
+
     // Progress interval with dynamic acceleration
     const startTime = Date.now();
     const duration = 1600; // 1.6 seconds total loading duration
@@ -38,10 +48,10 @@ export const Preloader = () => {
       if (rawProgress >= 100) {
         clearInterval(interval);
         // Start fade out transition
-        setTimeout(() => {
+        scheduleTimeout(() => {
           setIsFading(true);
           // Unmount after transition finishes
-          setTimeout(() => {
+          scheduleTimeout(() => {
             setIsMounted(false);
           }, 650);
         }, 150);
@@ -50,14 +60,19 @@ export const Preloader = () => {
 
     // Fallback safety timeout to prevent any freeze
     const safetyTimeout = setTimeout(() => {
+      clearInterval(interval);
       setProgress(100);
       setIsFading(true);
-      setTimeout(() => setIsMounted(false), 650);
+      scheduleTimeout(() => {
+        setIsMounted(false);
+      }, 650);
     }, 2400);
 
     return () => {
       clearInterval(interval);
       clearTimeout(safetyTimeout);
+      timeoutsRef.current.forEach(clearTimeout);
+      timeoutsRef.current = [];
     };
   }, []);
 

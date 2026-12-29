@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { SectionHeading } from '../components/common/SectionHeading';
 import { Button } from '../components/common/Button';
 import { validateEmail, validatePhone } from '../utils/validation';
-import { Mail, Phone, MessageSquare, CheckCircle2, AlertCircle, ArrowRight, ShieldCheck, Clock } from 'lucide-react';
+import { Mail, MessageSquare, CheckCircle2, AlertCircle, ArrowRight, ShieldCheck, Clock } from 'lucide-react';
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -126,7 +125,7 @@ export const Contact = () => {
                 <a
                   href="https://wa.me/916282853207"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-barlow font-bold uppercase tracking-wider text-xs transition-colors"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />

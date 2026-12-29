@@ -1,22 +1,36 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { faqData, fallbackFaqResponse } from '../../data/faq';
 import { Bot, User, Send, RotateCcw, Sparkles, ArrowRight } from 'lucide-react';
 
 export const FAQAssistant = ({ initialQuestionId = null }) => {
-  const [messages, setMessages] = useState([
-    {
-      id: 'welcome',
-      sender: 'bot',
-      text: 'Welcome to MOULD UP Assistant! I can help answer common questions regarding coaching protocols, pricing, e-books, or fitness tools. Click any question below to see its exact answer.',
-      action: null,
-      time: 'Just now'
-    }
-  ]);
   const [inputQuery, setInputQuery] = useState('');
   const messagesContainerRef = useRef(null);
 
-  // Auto-scroll messages container only when user adds messages (not on initial mount)
+  const autoItem = initialQuestionId ? faqData.find((item) => item.id === Number(initialQuestionId)) : null;
+
+  const welcomeMsg = {
+    id: 'welcome',
+    sender: 'bot',
+    text: 'Welcome to MOULD UP Assistant! I can help answer common questions regarding coaching protocols, pricing, e-books, or fitness tools. Click any question below to see its exact answer.',
+    action: null,
+    time: 'Just now'
+  };
+
+  // Seed welcome message (plus the auto-selected answer when linked from another page).
+  // Seeding during render avoids setState inside an effect.
+  const [messages, setMessages] = useState(() => {
+    const msgs = [welcomeMsg];
+    if (autoItem) {
+      msgs.push(
+        { id: `user-auto-${autoItem.id}`, sender: 'user', text: autoItem.question, time: 'Just now' },
+        { id: `bot-auto-${autoItem.id}`, sender: 'bot', text: autoItem.answer, action: autoItem.action, time: 'Just now' }
+      );
+    }
+    return msgs;
+  });
+
+  // Auto-scroll messages container only when new messages are added
   useEffect(() => {
     if (messages.length > 1 && messagesContainerRef.current) {
       messagesContainerRef.current.scrollTo({
@@ -26,16 +40,7 @@ export const FAQAssistant = ({ initialQuestionId = null }) => {
     }
   }, [messages]);
 
-  useEffect(() => {
-    if (initialQuestionId) {
-      const q = faqData.find((item) => item.id === Number(initialQuestionId));
-      if (q) {
-        handleSelectQuestion(q);
-      }
-    }
-  }, [initialQuestionId]);
-
-  const handleSelectQuestion = (faqItem) => {
+  const handleSelectQuestion = useCallback((faqItem) => {
     const userMsg = {
       id: `user-${Date.now()}`,
       sender: 'user',
@@ -52,7 +57,7 @@ export const FAQAssistant = ({ initialQuestionId = null }) => {
     };
 
     setMessages((prev) => [...prev, userMsg, botMsg]);
-  };
+  }, []);
 
   const handleFreeTextSubmit = (e) => {
     e.preventDefault();
