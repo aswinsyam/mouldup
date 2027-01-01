@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Lock, MessageSquare, Award, MapPin, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { Lock, MessageSquare, Award, MapPin, CheckCircle2, ShieldCheck, Check } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { checkMembershipEligibility } from '../../utils/membership';
 import { Button } from '../common/Button';
@@ -28,7 +28,7 @@ export const ProfileCard = ({ profile }) => {
   };
 
   return (
-    <div className="rounded bg-[#111111] border border-[#292929] p-5 sm:p-6 flex flex-col justify-between hover:border-[#C5C7CA]/40 transition-all duration-300">
+<div className="rounded-xl bg-[#0D0D0D] border border-white/[0.08] p-5 sm:p-6 flex flex-col justify-between hover:border-white/[0.2] transition-colors duration-200">
       <div>
         {/* Profile Header */}
         <div className="flex items-start gap-4 mb-4">
@@ -40,8 +40,12 @@ export const ProfileCard = ({ profile }) => {
               loading="lazy"
             />
             {profile.type === 'Coach' && (
-              <span className="absolute bottom-0 right-0 w-4 h-4 bg-[#E50924] rounded-full border-2 border-[#111111] flex items-center justify-center text-[9px] text-white font-bold" title="Verified Coach">
-                ✓
+              <span
+                className="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-[#E50924] border-2 border-[#111111] flex items-center justify-center text-white"
+                title="Verified Coach"
+                aria-label="Verified coach"
+              >
+                <Check className="w-2.5 h-2.5" />
               </span>
             )}
           </div>

@@ -8,28 +8,33 @@ export const Coach = () => {
   return (
     <div className="w-full bg-[#050505]">
       {/* Hero: Coach Profile */}
-      <section className="py-16 sm:py-24 bg-[#080808] border-b border-[#292929] relative overflow-hidden">
-        <div className="absolute top-1/4 right-1/3 w-[500px] h-[300px] bg-[#E50924]/10 rounded-full blur-[140px] pointer-events-none"></div>
+      <section className="relative border-b border-[#292929] bg-[#080808] py-14 sm:py-20">
+        <div
+          aria-hidden="true"
+          className="absolute top-1/4 right-1/3 h-[300px] w-[500px] rounded-full bg-[#E50924]/10 blur-[140px] pointer-events-none"
+        />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="page-shell relative z-10">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Coach Portrait */}
             <div className="lg:col-span-5">
-              <div className="relative aspect-[3/4] rounded overflow-hidden border border-[#292929] shadow-2xl">
-                <img
-                  src={coachProfile.avatar}
-                  alt={coachProfile.name}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+              <div className="relative overflow-hidden rounded-lg border border-[#292929] shadow-2xl">
+                <div className="aspect-[3/4]">
+                  <img
+                    src={coachProfile.avatar}
+                    alt={coachProfile.name}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6">
-                  <span className="px-3 py-1 rounded bg-[#E50924] text-white text-[11px] font-barlow font-bold uppercase tracking-wider inline-block mb-2 shadow">
-                    FOUNDER & HEAD COACH
+                  <span className="mb-2 inline-block rounded bg-[#E50924] px-3 py-1 text-[11px] font-barlow font-bold uppercase tracking-wider text-white shadow">
+                    Founder & Head Coach
                   </span>
-                  <h1 className="text-3xl sm:text-4xl font-barlow font-extrabold text-white uppercase tracking-tight">
+                  <h1 className="text-3xl font-barlow font-extrabold uppercase tracking-tight text-white sm:text-4xl">
                     {coachProfile.name}
                   </h1>
-                  <p className="text-xs text-[#C5C7CA] mt-1 font-inter">
+                  <p className="mt-1 font-inter text-xs text-[#C5C7CA]">
                     {coachProfile.credentials}
                   </p>
                 </div>
@@ -38,52 +43,54 @@ export const Coach = () => {
 
             {/* Coach Narrative */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E50924]"></span>
-                <span className="text-xs font-barlow font-bold uppercase tracking-widest text-[#E50924]">
-                  LEADERSHIP & BIOMECHANICS
-                </span>
+              <div className="mb-3 flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#E50924]" />
+                <p className="text-[11px] font-barlow font-bold uppercase tracking-[0.18em] text-[#E50924]">
+                  Leadership & Biomechanics
+                </p>
               </div>
-              <h2 className="text-3xl sm:text-5xl font-barlow font-bold uppercase tracking-tight text-white mb-6">
-                DISCIPLINE FIRST.{' '}
-                <span className="text-[#E50924]">SCIENCE ALWAYS.</span>
+              <h2 className="mb-6 text-3xl font-barlow font-bold uppercase tracking-tight text-white sm:text-5xl">
+                Discipline first. <span className="text-[#E50924]">Science always.</span>
               </h2>
 
-              <blockquote className="p-4 rounded bg-[#111111] border-l-2 border-[#E50924] text-sm sm:text-base text-[#E5E2E1] italic leading-relaxed mb-6 font-inter">
+              <blockquote className="mb-6 rounded-lg border-l-2 border-[#E50924] bg-[#111111] p-4 text-sm italic leading-relaxed text-[#E5E2E1] font-inter">
                 "{coachProfile.quote}"
               </blockquote>
 
-              <p className="text-sm text-[#A6A6A6] leading-relaxed mb-6 whitespace-pre-line font-inter">
+              <p className="mb-6 whitespace-pre-line font-inter text-sm leading-relaxed text-[#A6A6A6]">
                 {coachProfile.bio}
               </p>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-                {coachProfile.stats.map((stat, idx) => (
-                  <div key={idx} className="p-3.5 rounded bg-[#111111] border border-[#292929] text-center">
+              <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {coachProfile.stats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-lg border border-[#292929] bg-[#111111] p-3.5 text-center"
+                  >
                     <span className="block text-xl font-barlow font-extrabold text-white">
                       {stat.value}
                     </span>
-                    <span className="text-[10px] font-barlow font-bold uppercase text-[#A6A6A6]">
+                    <span className="text-[10px] font-barlow font-bold uppercase leading-snug text-[#A6A6A6]">
                       {stat.label}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-4">
-                <Button to="/coaching" variant="primary" size="md" icon={ArrowRight}>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button to="/coaching" variant="primary" icon={ArrowRight}>
                   Train Directly with Arjun
                 </Button>
                 <a
                   href={coachProfile.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-barlow font-bold uppercase tracking-wider transition-colors shadow-[0_0_15px_rgba(16,185,129,0.3)]"
+                  className="inline-flex items-center gap-2 rounded-md bg-emerald-600 px-5 py-2.5 text-xs font-barlow font-bold uppercase tracking-wider text-white transition-colors hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 >
-                  <MessageSquare className="w-4 h-4" />
+                  <MessageSquare className="h-4 w-4" />
                   <span>WhatsApp Coach (+91 6282 853 207)</span>
                 </a>
-                <Button to="/transformations" variant="secondary" size="md">
+                <Button to="/transformations" variant="secondary">
                   View Client Results
                 </Button>
               </div>
@@ -93,29 +100,29 @@ export const Coach = () => {
       </section>
 
       {/* Specializations Grid */}
-      <section className="py-20 bg-[#111111] border-b border-[#292929]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-[#292929] bg-[#111111] py-16 sm:py-20">
+        <div className="page-shell">
           <SectionHeading
-            badgeText="CORE COMPETENCIES"
-            title="TRAINING"
-            titleHighlight="SPECIALIZATIONS"
+            badgeText="Core Competencies"
+            title="Training"
+            titleHighlight="Specializations"
             subtitle="Engineered protocols targeting mechanical leverage, endocrine balance, and sustainable joint resilience."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {coachProfile.specializations.map((spec, idx) => (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {coachProfile.specializations.map((spec) => (
               <div
-                key={idx}
-                className="p-6 rounded bg-[#171717] border border-[#292929] hover:border-[#E50924]/60 transition-colors flex flex-col justify-between"
+                key={spec.title}
+                className="flex flex-col justify-between rounded-lg border border-[#292929] bg-[#171717] p-6 transition-colors hover:border-[#E50924]/60"
               >
                 <div>
-                  <div className="w-10 h-10 rounded bg-[#0B0B0B] border border-[#292929] flex items-center justify-center text-[#E50924] mb-4">
-                    <Dumbbell className="w-5 h-5" />
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-[#292929] bg-[#0B0B0B] text-[#E50924]">
+                    <Dumbbell className="h-5 w-5" />
                   </div>
-                  <h3 className="text-xl font-barlow font-bold uppercase text-white mb-2">
+                  <h3 className="mb-2 text-xl font-barlow font-bold uppercase text-white">
                     {spec.title}
                   </h3>
-                  <p className="text-xs text-[#A6A6A6] leading-relaxed font-inter">
+                  <p className="font-inter text-xs leading-relaxed text-[#A6A6A6]">
                     {spec.description}
                   </p>
                 </div>
@@ -126,31 +133,31 @@ export const Coach = () => {
       </section>
 
       {/* 4-Pillar Coaching Protocol */}
-      <section className="py-20 bg-[#0B0B0B] border-b border-[#292929]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-[#292929] bg-[#0B0B0B] py-16 sm:py-20">
+        <div className="page-shell">
           <SectionHeading
-            badgeText="OPERATIONAL DISCIPLINE"
-            title="THE 4-PILLAR"
-            titleHighlight="COACHING PROTOCOL"
+            badgeText="Operational Discipline"
+            title="The 4-Pillar"
+            titleHighlight="Coaching Protocol"
             subtitle="Coaching with Arjun Sivan is an immersive, daily feedback loop. No generalized monthly PDFs—every variable is calibrated."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {coachProfile.methodology.map((m, idx) => (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {coachProfile.methodology.map((pillar) => (
               <div
-                key={idx}
-                className="p-6 sm:p-8 rounded bg-[#111111] border border-[#292929] relative overflow-hidden"
+                key={pillar.pillar}
+                className="relative overflow-hidden rounded-lg border border-[#292929] bg-[#111111] p-6 sm:p-8"
               >
                 <div className="flex items-start gap-4">
-                  <span className="text-3xl font-barlow font-extrabold text-[#E50924] shrink-0">
-                    {m.pillar}
+                  <span className="shrink-0 text-3xl font-barlow font-extrabold text-[#E50924]">
+                    {pillar.pillar}
                   </span>
                   <div>
-                    <h3 className="text-xl font-barlow font-bold uppercase text-white mb-2">
-                      {m.title}
+                    <h3 className="mb-2 text-xl font-barlow font-bold uppercase text-white">
+                      {pillar.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#A6A6A6] leading-relaxed font-inter">
-                      {m.description}
+                    <p className="font-inter text-xs leading-relaxed text-[#A6A6A6] sm:text-sm">
+                      {pillar.description}
                     </p>
                   </div>
                 </div>
@@ -161,24 +168,24 @@ export const Coach = () => {
       </section>
 
       {/* Verified Certifications & Credentials */}
-      <section className="py-20 bg-[#111111] border-b border-[#292929]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
+      <section className="border-b border-[#292929] bg-[#111111] py-16 sm:py-20">
+        <div className="page-shell">
+          <div className="mx-auto max-w-3xl text-center">
             <SectionHeading
-              badgeText="ACCREDITATION"
-              title="VERIFIED"
-              titleHighlight="CREDENTIALS"
+              badgeText="Accreditation"
+              title="Verified"
+              titleHighlight="Credentials"
               subtitle="All coaching is led by accredited sports science and conditioning specialists."
             />
 
             <div className="space-y-3 text-left">
-              {coachProfile.certifications.map((cert, idx) => (
+              {coachProfile.certifications.map((cert) => (
                 <div
-                  key={idx}
-                  className="p-4 rounded bg-[#171717] border border-[#292929] flex items-center gap-3"
+                  key={cert}
+                  className="flex items-center gap-3 rounded-lg border border-[#292929] bg-[#171717] p-4"
                 >
-                  <ShieldCheck className="w-5 h-5 text-[#E50924] shrink-0" />
-                  <span className="text-sm font-barlow font-bold uppercase tracking-wide text-white">
+                  <ShieldCheck className="h-5 w-5 shrink-0 text-[#E50924]" />
+                  <span className="font-barlow text-sm font-bold uppercase tracking-wide text-white">
                     {cert}
                   </span>
                 </div>
@@ -189,18 +196,19 @@ export const Coach = () => {
       </section>
 
       {/* Final Roster Banner */}
-      <section className="py-20 bg-[#080808] text-center">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="px-3 py-1 rounded bg-[#E50924]/20 border border-[#E50924] text-[#E50924] text-xs font-barlow font-bold uppercase tracking-widest inline-block mb-4">
-            LIMITED ROSTER AVAILABILITY (25 ATHLETES MAX)
+      <section className="bg-[#080808] py-16 text-center sm:py-20">
+        <div className="page-shell max-w-4xl">
+          <span className="mb-4 inline-block rounded-full border border-[#E50924] bg-[#E50924]/20 px-3 py-1 text-[11px] font-barlow font-bold uppercase tracking-[0.16em] text-[#E50924]">
+            Limited roster availability (25 athletes max)
           </span>
-          <h2 className="text-3xl sm:text-5xl font-barlow font-bold uppercase text-white mb-4">
-            TRAIN DIRECTLY WITH COACH ARJUN
+          <h2 className="mb-4 text-3xl font-barlow font-bold uppercase text-white sm:text-5xl">
+            Train directly with Coach Arjun
           </h2>
-          <p className="text-base text-[#A6A6A6] max-w-xl mx-auto mb-8 font-inter">
-            Arjun personally conducts all initial biomechanical assessments, plan design, and daily WhatsApp check-ins (+91 6282 853 207). Reserve your slot today.
+          <p className="mx-auto mb-8 max-w-xl font-inter text-base leading-relaxed text-[#A6A6A6]">
+            Arjun personally conducts all initial biomechanical assessments, plan design,
+            and daily WhatsApp check-ins (+91 6282 853 207). Reserve your slot today.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button to="/coaching" variant="primary" size="lg" icon={ArrowRight}>
               Select Your Transformation Plan
             </Button>
@@ -208,9 +216,9 @@ export const Coach = () => {
               href={coachProfile.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-barlow font-bold uppercase tracking-wider transition-colors shadow-[0_0_20px_rgba(16,185,129,0.35)]"
+              className="inline-flex items-center gap-2 rounded-md bg-emerald-600 px-6 py-3.5 text-xs font-barlow font-bold uppercase tracking-wider text-white transition-colors hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
             >
-              <MessageSquare className="w-4 h-4" />
+              <MessageSquare className="h-4 w-4" />
               <span>Direct WhatsApp (+91 6282 853 207)</span>
             </a>
           </div>
@@ -219,3 +227,5 @@ export const Coach = () => {
     </div>
   );
 };
+
+export default Coach;

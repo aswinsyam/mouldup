@@ -58,7 +58,7 @@ export const Coaching = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {coachingPlans.slice(0, 3).map((plan) => (
               <PlanCard
                 key={plan.id}
@@ -110,6 +110,17 @@ export const Coaching = () => {
           />
 
           <PlanComparison onSelectPlan={handleSelectPlan} />
+
+          <p className="mt-4 max-w-3xl text-xs text-[#8E8E93] font-inter leading-relaxed">
+            The student offer is optional and separate from plan pricing.{' '}
+            <a
+              href="#student-offer"
+              className="font-barlow font-bold uppercase tracking-wider text-[#E50924] hover:underline"
+            >
+              View student offer details
+            </a>
+            .
+          </p>
         </div>
       </section>
 

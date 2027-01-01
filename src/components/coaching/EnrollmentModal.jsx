@@ -3,7 +3,8 @@ import { Modal } from '../common/Modal';
 import { Button } from '../common/Button';
 import { formatINR } from '../../utils/currency';
 import { validateEmail, validatePhone } from '../../utils/validation';
-import { CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
+import { CheckCircle2, AlertCircle, ArrowRight, GraduationCap, MessageCircle } from 'lucide-react';
+import { studentOfferWhatsAppUrl } from '../../data/studentOffer';
 
 export const EnrollmentModal = ({ isOpen, onClose, selectedPlan }) => {
   const [formData, setFormData] = useState({
@@ -106,7 +107,7 @@ export const EnrollmentModal = ({ isOpen, onClose, selectedPlan }) => {
             </div>
           </div>
           <p className="text-xs text-[#A6A6A6] italic mb-6">
-            Note: Payment and schedule authorization will be finalized following your diagnostic intake review.
+            Note: Payment and schedule authorization will be finalized following your diagnostic intake review. This prototype application is not sent to a live backend.
           </p>
           <Button onClick={handleReset} variant="primary">
             Done
@@ -132,6 +133,38 @@ export const EnrollmentModal = ({ isOpen, onClose, selectedPlan }) => {
               <span className="block text-[11px] text-[#A6A6A6]">No hidden charges</span>
             </div>
           </div>
+
+          {/* Optional Student Offer Promotion */}
+          <div className="rounded-md border border-[#E50924]/30 bg-[#0B0B0B] p-3 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="flex items-start gap-2.5 min-w-0 flex-1">
+              <GraduationCap className="w-4 h-4 text-[#E50924] shrink-0 mt-0.5" />
+              <div>
+                <p className="text-[11px] font-barlow font-bold uppercase tracking-wider text-[#E50924]">
+                  Student Offer Available
+                </p>
+                <p className="text-xs text-[#A6A6A6] font-inter leading-relaxed mt-0.5">
+                  Ask the coaching team about eligibility. This is optional and does
+                  not change your selected plan or application.
+                </p>
+              </div>
+            </div>
+            <Button
+              href={studentOfferWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="outline-red"
+              size="sm"
+              icon={MessageCircle}
+              className="shrink-0"
+            >
+              Ask on WhatsApp
+            </Button>
+          </div>
+
+          <p className="rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-[11px] leading-relaxed text-[#C5C7CA]">
+            <strong className="text-amber-300">Prototype demo:</strong> this application
+            is simulated in the browser and is not sent to a live backend.
+          </p>
 
           {/* Full Name */}
           <div>

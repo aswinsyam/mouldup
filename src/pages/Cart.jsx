@@ -29,7 +29,7 @@ export const Cart = () => {
 
   return (
     <div className="w-full bg-[#050505] py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="page-shell">
         <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#292929]">
           <div>
             <h1 className="text-3xl sm:text-4xl font-barlow font-extrabold uppercase text-white">

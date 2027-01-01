@@ -6,36 +6,32 @@ export const SectionHeading = ({
   subtitle,
   centered = true,
   className = '',
-  titleHighlight,
+  titleHighlight
 }) => {
+  const alignment = centered ? 'text-center items-center' : 'text-left items-start';
+
   return (
-    <div className={`mb-12 ${centered ? 'text-center' : 'text-left'} ${className}`}>
+    <div className={`mb-8 sm:mb-12 flex flex-col ${alignment} ${className}`}>
       {badgeText && (
-        <div className={`inline-flex items-center gap-2 mb-3.5`}>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E50924] animate-pulse"></span>
-          <span className="text-xs font-barlow font-bold uppercase tracking-[0.2em] text-[#E50924]">
-            {badgeText}
-          </span>
-        </div>
+        <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#E50924] mb-3">
+          {badgeText}
+        </span>
       )}
-      <h2 className="text-3xl md:text-5xl lg:text-5xl font-barlow font-bold uppercase tracking-tight text-white mb-4">
+
+      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] text-white leading-[1.08] mb-3">
         {title}{' '}
         {titleHighlight && (
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E50924] to-[#ff6b6b]">
-            {titleHighlight}
-          </span>
+          <span className="text-[#E50924]">{titleHighlight}</span>
         )}
       </h2>
+
       {subtitle && (
-        <p className={`text-base md:text-lg text-[#A6A6A6] font-inter max-w-2xl leading-relaxed ${centered ? 'mx-auto' : ''}`}>
+        <p className="text-sm sm:text-[15px] text-[#9A9A9A] max-w-xl leading-relaxed">
           {subtitle}
         </p>
       )}
-      <div className={`mt-4 flex items-center gap-1.5 ${centered ? 'justify-center' : 'justify-start'}`}>
-        <div className="w-8 h-[2px] bg-[#E50924]"></div>
-        <div className="w-2 h-[2px] bg-[#C5C7CA]"></div>
-        <div className="w-1 h-[2px] bg-[#292929]"></div>
-      </div>
     </div>
   );
 };
+
+export default SectionHeading;

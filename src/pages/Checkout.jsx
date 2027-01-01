@@ -4,7 +4,8 @@ import { useCart } from '../context/CartContext';
 import { formatINR } from '../utils/currency';
 import { validateEmail, validatePhone } from '../utils/validation';
 import { Button } from '../components/common/Button';
-import { ShieldCheck, ArrowLeft, CreditCard, Smartphone, Building } from 'lucide-react';
+import { ShieldCheck, ArrowLeft, CreditCard, Smartphone, Building, GraduationCap, MessageCircle } from 'lucide-react';
+import { studentOfferWhatsAppUrl } from '../data/studentOffer';
 
 export const Checkout = () => {
   const { cartItems, subtotal, tax, total, clearCart } = useCart();
@@ -112,7 +113,7 @@ export const Checkout = () => {
 
   return (
     <div className="w-full bg-[#050505] py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="page-shell">
         <div className="mb-8 pb-4 border-b border-[#292929] flex items-center justify-between">
           <div>
             <h1 className="text-3xl sm:text-4xl font-barlow font-extrabold uppercase text-white">
@@ -379,6 +380,33 @@ export const Checkout = () => {
                       {formatINR(total)}
                     </span>
                   </div>
+                </div>
+
+                <div className="mb-4 rounded-md border border-[#E50924]/30 bg-[#0B0B0B] p-3">
+                  <div className="flex items-start gap-2">
+                    <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#E50924]" />
+                    <div>
+                      <p className="text-[11px] font-barlow font-bold uppercase tracking-wider text-[#E50924]">
+                        Student Offer Available
+                      </p>
+                      <p className="mt-1 text-[11px] leading-relaxed text-[#A6A6A6]">
+                        Optional. Ask the coaching team about eligibility. It does not
+                        change this order total or payment method. You can continue
+                        without it.
+                      </p>
+                    </div>
+                  </div>
+                  <Button
+                    href={studentOfferWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="outline-red"
+                    size="sm"
+                    icon={MessageCircle}
+                    className="mt-2 w-full"
+                  >
+                    Ask on WhatsApp
+                  </Button>
                 </div>
 
                 <Button

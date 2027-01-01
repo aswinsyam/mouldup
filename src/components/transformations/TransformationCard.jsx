@@ -5,9 +5,7 @@ import { Badge } from '../common/Badge';
 
 export const TransformationCard = ({ item }) => {
   return (
-    <div className="flex flex-col justify-between rounded bg-[#111111] border border-[#292929] overflow-hidden group hover:border-[#C5C7CA]/40 transition-all duration-300">
-      {/* Top Specular Line */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#E50924] to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+    <div className="flex flex-col justify-between rounded-xl bg-[#0D0D0D] border border-white/[0.08] overflow-hidden group hover:border-white/[0.2] transition-colors duration-200">
 
       {/* Before / After Image View */}
       <div className="relative bg-[#0E0E0E] p-4">

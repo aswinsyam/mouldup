@@ -4,16 +4,17 @@ import { Home, Dumbbell } from 'lucide-react';
 
 export const NotFound = () => {
   return (
-    <div className="w-full bg-[#050505] min-h-[75vh] flex items-center justify-center py-20 px-4 text-center">
-      <div className="max-w-md w-full p-8 rounded bg-[#111111] border border-[#292929] shadow-2xl">
-        <div className="text-7xl font-barlow font-extrabold text-[#E50924] mb-2 tracking-tight">
+    <div className="flex min-h-[75vh] items-center justify-center px-4 py-20">
+      <div className="w-full max-w-md rounded-lg border border-[#292929] bg-[#111111] p-8 text-center shadow-2xl">
+        <div className="mb-2 text-7xl font-barlow font-extrabold tracking-tight text-[#E50924]">
           404
         </div>
-        <h1 className="text-2xl sm:text-3xl font-barlow font-bold uppercase text-white mb-2">
-          PAGE NOT FOUND
+        <h1 className="mb-2 text-2xl font-barlow font-bold uppercase text-white sm:text-3xl">
+          Page not found
         </h1>
-        <p className="text-xs text-[#A6A6A6] font-inter leading-relaxed mb-6">
-          The fitness protocol or route you are looking for has been moved or does not exist. Keep your discipline on track and return to our active pages.
+        <p className="mb-6 font-inter text-xs leading-relaxed text-[#A6A6A6]">
+          The fitness protocol or route you are looking for has been moved or does not
+          exist. Keep your discipline on track and return to our active pages.
         </p>
 
         <div className="space-y-3">
@@ -31,3 +32,5 @@ export const NotFound = () => {
     </div>
   );
 };
+
+export default NotFound;

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { articlesData, articleCategories } from '../data/resources';
 import { BookOpen, Search, Clock, ArrowRight } from 'lucide-react';
+import { PageHero } from '../components/common/PageHero';
 
 export const Resources = () => {
   const [search, setSearch] = useState('');
@@ -22,27 +23,13 @@ export const Resources = () => {
 
   return (
     <div className="w-full bg-[#050505]">
-      {/* Header Banner */}
-      <section className="py-16 sm:py-24 bg-[#080808] border-b border-[#292929] relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#E50924]/10 rounded-full blur-[140px] pointer-events-none"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#111111] border border-[#292929] mb-4">
-            <BookOpen className="w-4 h-4 text-[#E50924]" />
-            <span className="text-xs font-barlow font-bold uppercase tracking-widest text-[#E50924]">
-              SPORTS SCIENCE & EVIDENCE
-            </span>
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl font-barlow font-extrabold uppercase tracking-tight text-white mb-4">
-            FITNESS <span className="text-[#E50924]">RESOURCES</span>
-          </h1>
-
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-[#A6A6A6] font-inter leading-relaxed">
-            In-depth analytical articles, biomechanical breakdowns, and metabolic nutrition periodization guides written by certified coaches.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Sports Science & Evidence"
+        title="Fitness"
+        highlight="Resources"
+        description="In-depth analytical articles, biomechanical breakdowns, and metabolic nutrition periodization guides written by certified coaches."
+        icon={BookOpen}
+      />
 
       {/* Featured Article Showcase */}
       {featured && selectedCategory === 'All Articles' && !search && (
@@ -107,7 +94,8 @@ export const Resources = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search articles on overload, diet, sleep..."
-                className="w-full pl-10 pr-4 py-2.5 rounded bg-[#0B0B0B] border border-[#292929] text-white text-xs sm:text-sm focus:outline-none focus:border-[#C5C7CA]"
+                aria-label="Search articles"
+                className="w-full pl-10 pr-4 py-2.5 rounded-md bg-[#0B0B0B] border border-[#292929] text-white text-xs sm:text-sm focus:outline-none focus:border-[#C5C7CA]"
               />
             </div>
 
@@ -115,8 +103,10 @@ export const Resources = () => {
               {articleCategories.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`shrink-0 px-3.5 py-1.5 rounded text-xs font-barlow font-bold uppercase tracking-wider border ${
+                  aria-pressed={selectedCategory === cat}
+                  className={`shrink-0 px-3.5 py-1.5 rounded-md text-xs font-barlow font-bold uppercase tracking-wider border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E50924] ${
                     selectedCategory === cat
                       ? 'bg-[#E50924] border-[#E50924] text-white'
                       : 'bg-[#171717] border-[#292929] text-[#C5C7CA] hover:text-white'

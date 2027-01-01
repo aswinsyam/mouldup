@@ -25,11 +25,11 @@ export const FloatingFAQ = () => {
     <div className="fixed bottom-6 right-6 z-40 animate-fadeIn">
       {/* Floating Flyout Window */}
       {isOpen && (
-        <div className="mb-4 w-[92vw] sm:w-[420px] max-w-full shadow-2xl rounded overflow-hidden animate-fadeIn">
+        <div className="mb-4 w-[92vw] sm:w-[420px] max-w-full shadow-[0_24px_70px_rgba(0,0,0,0.75)] border border-white/[0.1] rounded-2xl overflow-hidden animate-fadeIn backdrop-blur-xl">
           <div className="relative">
             <button
               onClick={() => setIsOpen(false)}
-              className="absolute top-4 right-4 z-20 p-1.5 rounded bg-[#171717] border border-[#292929] text-[#A6A6A6] hover:text-white transition-colors"
+              className="absolute top-4 right-4 z-20 p-1.5 rounded-lg bg-[#171717]/90 border border-white/[0.12] text-[#A6A6A6] hover:text-white transition-colors"
               aria-label="Close Assistant"
             >
               <X className="w-4 h-4" />
@@ -42,7 +42,7 @@ export const FloatingFAQ = () => {
       {/* Floating Trigger Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#E50924] hover:bg-[#A8071C] text-white font-barlow font-bold uppercase tracking-wider text-xs shadow-[0_0_20px_rgba(229,9,36,0.45)] transition-all duration-300 hover:scale-105 active:scale-95 ml-auto"
+        className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#E50924] hover:bg-[#c8071e] text-white font-medium tracking-wide text-xs shadow-lg transition-colors ml-auto"
         aria-label="Toggle FAQ Assistant"
       >
         <span className="w-2 h-2 rounded-full bg-white animate-ping"></span>

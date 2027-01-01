@@ -4,6 +4,7 @@ import { transformationsData } from '../data/transformations';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 import { TransformationCard } from '../components/transformations/TransformationCard';
+import { StudentOfferPromo } from '../components/student/StudentOfferPromo';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 export const TransformationDetails = () => {
@@ -20,7 +21,7 @@ export const TransformationDetails = () => {
     <div className="w-full bg-[#050505]">
       {/* Top Breadcrumb Header */}
       <section className="py-8 bg-[#080808] border-b border-[#292929]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="page-shell flex items-center justify-between">
           <Link
             to="/transformations"
             className="inline-flex items-center gap-2 text-xs font-barlow font-bold uppercase tracking-wider text-[#A6A6A6] hover:text-white transition-colors"
@@ -35,7 +36,7 @@ export const TransformationDetails = () => {
 
       {/* Main Case Study Hero */}
       <section className="py-16 bg-[#0B0B0B] border-b border-[#292929]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="page-shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Visual Transformation Images */}
             <div className="lg:col-span-6 space-y-4">
@@ -108,13 +109,17 @@ export const TransformationDetails = () => {
                 <p className="whitespace-pre-line">{client.story}</p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3">
                 <Button to="/coaching" variant="primary" icon={ArrowRight}>
                   Enroll in Similar Coaching Plan
                 </Button>
                 <Button to="/bmi-calculator" variant="secondary">
                   Check Your BMI Baseline
                 </Button>
+              </div>
+
+              <div className="mt-6">
+                <StudentOfferPromo variant="compact" />
               </div>
             </div>
           </div>
@@ -124,7 +129,7 @@ export const TransformationDetails = () => {
       {/* 3 Pillars Roadmap Blueprint */}
       {client.pillars && (
         <section className="py-20 bg-[#111111] border-b border-[#292929]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="page-shell">
             <div className="max-w-3xl mb-12">
               <span className="text-xs font-barlow font-bold uppercase tracking-widest text-[#E50924] block mb-2">
                 ROADMAP BLUEPRINT
@@ -164,7 +169,7 @@ export const TransformationDetails = () => {
       {/* Related Transformation Stories */}
       {relatedStories.length > 0 && (
         <section className="py-20 bg-[#080808] border-b border-[#292929]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="page-shell">
             <h3 className="text-2xl font-barlow font-bold uppercase text-white mb-8">
               Explore More Verified Transformations
             </h3>

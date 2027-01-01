@@ -15,8 +15,8 @@ export const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
     setError('');
 
     if (!email.trim()) {
@@ -41,73 +41,90 @@ export const Login = () => {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8 bg-[#050505]">
-      <div className="w-full max-w-md p-8 rounded bg-[#111111] border border-[#292929] shadow-2xl">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-full bg-[#E50924]/10 border border-[#E50924] flex items-center justify-center text-[#E50924] mx-auto mb-4">
-            <Lock className="w-6 h-6" />
+    <div className="flex min-h-[80vh] items-center justify-center px-4 py-16 sm:px-6 lg:px-8">
+      <div className="w-full max-w-md rounded-lg border border-[#292929] bg-[#111111] p-6 shadow-2xl sm:p-8">
+        <div className="mb-8 text-center">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#E50924]/10 border border-[#E50924] text-[#E50924]">
+            <Lock className="h-6 w-6" />
           </div>
-          <h1 className="text-3xl font-barlow font-bold uppercase text-white tracking-wide">
-            ATHLETE LOGIN
+          <h1 className="text-3xl font-barlow font-bold uppercase tracking-wide text-white">
+            Athlete Login
           </h1>
-          <p className="text-xs text-[#A6A6A6] mt-1 font-inter">
-            Access your transformation portal & athlete connections
+          <p className="mt-1 font-inter text-xs text-[#A6A6A6]">
+            Access your transformation portal &amp; athlete connections
           </p>
         </div>
 
         {error && (
-          <div className="mb-6 p-3 rounded bg-[#E50924]/10 border border-[#E50924]/40 text-xs text-[#E50924] flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
+          <div
+            role="alert"
+            className="mb-4 flex items-center gap-2 rounded-md border border-[#E50924]/40 bg-[#E50924]/10 p-3 text-xs text-[#E50924]"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
+        <div className="mb-5 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed text-[#C5C7CA]">
+          <strong className="text-amber-300">Prototype demo:</strong> signing in creates a
+          simulated member session for evaluation. It does not represent a real payment or
+          subscription.
+        </div>
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-barlow font-bold uppercase tracking-wider text-[#C5C7CA] mb-1">
+            <label htmlFor="email" className="form-label">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[#A6A6A6] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A6A6A6]" />
               <input
+                id="email"
                 type="email"
+                autoComplete="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(event) => setEmail(event.target.value)}
                 placeholder="athlete@mouldup.com"
-                className="w-full pl-10 pr-4 py-2.5 rounded bg-[#0B0B0B] border border-[#292929] text-white text-sm focus:outline-none focus:border-[#C5C7CA] transition-colors"
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? 'login-error' : undefined}
+                className="form-input pl-10 pr-4"
               />
             </div>
           </div>
 
           <div>
-            <div className="flex justify-between items-center mb-1">
-              <label className="text-xs font-barlow font-bold uppercase tracking-wider text-[#C5C7CA]">
+            <div className="mb-1 flex items-center justify-between">
+              <label htmlFor="password" className="form-label">
                 Password
               </label>
               <Link
                 to="/forgot-password"
-                className="text-[11px] text-[#A6A6A6] hover:text-[#E50924] transition-colors"
+                className="text-[11px] text-[#A6A6A6] transition-colors hover:text-[#E50924]"
               >
                 Forgot Password?
               </Link>
             </div>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[#A6A6A6] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A6A6A6]" />
               <input
+                id="password"
                 type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full pl-10 pr-10 py-2.5 rounded bg-[#0B0B0B] border border-[#292929] text-white text-sm focus:outline-none focus:border-[#C5C7CA] transition-colors"
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Enter your password"
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? 'login-error' : undefined}
+                className="form-input pl-10 pr-10"
               />
               <button
                 type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A6A6A6] hover:text-white"
-                aria-label="Toggle password visibility"
+                onClick={() => setShowPassword((value) => !value)}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A6A6A6] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E50924]"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
               >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
           </div>
@@ -125,9 +142,9 @@ export const Login = () => {
           </div>
         </form>
 
-        <div className="mt-6 pt-6 border-t border-[#292929] text-center text-xs text-[#A6A6A6]">
-          <span>Don't have an athlete account? </span>
-          <Link to="/signup" className="text-[#E50924] font-bold uppercase hover:underline">
+        <div className="mt-6 border-t border-[#292929] pt-6 text-center text-xs text-[#A6A6A6]">
+          <span>Don&apos;t have an athlete account? </span>
+          <Link to="/signup" className="font-bold uppercase text-[#E50924] hover:underline">
             Register Here
           </Link>
         </div>
@@ -135,3 +152,5 @@ export const Login = () => {
     </div>
   );
 };
+
+export default Login;

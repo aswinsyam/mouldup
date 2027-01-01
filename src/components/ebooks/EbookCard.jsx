@@ -33,7 +33,7 @@ export const EbookCard = ({ ebook }) => {
   return (
     <Link
       to={`/ebooks/${ebook.slug}`}
-      className="group rounded-2xl bg-[#121216] border border-[#222228] overflow-hidden hover:border-[#ED0417]/50 hover:shadow-[0_14px_35px_rgba(0,0,0,0.85),0_0_20px_rgba(237,4,23,0.18)] transition-all duration-300 flex flex-col"
+      className="group rounded-xl bg-[#0D0D0D] border border-white/[0.08] overflow-hidden hover:border-white/[0.2] transition-colors duration-200 flex flex-col"
     >
       {/* Cover Image */}
       <div className="relative aspect-[16/10] overflow-hidden bg-[#0A0A0C]">

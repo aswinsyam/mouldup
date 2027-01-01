@@ -167,6 +167,7 @@ export const Ebooks = () => {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search masterclasses, biomechanics, diet..."
+                  aria-label="Search e-books"
                   className="w-full pl-11 pr-10 py-3 rounded-xl bg-[#141418] border border-[#26262C] text-xs sm:text-sm text-white placeholder-[#6B6B73] focus:outline-none focus:border-[#ED0417] transition-colors"
                 />
                 {searchQuery && (
@@ -190,6 +191,7 @@ export const Ebooks = () => {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
+                  aria-label="Sort e-books"
                   className="bg-transparent text-white font-bold uppercase text-[11px] sm:text-xs focus:outline-none cursor-pointer pr-1"
                 >
                   <option value="popular" className="bg-[#141418] text-white">Most Popular</option>
@@ -208,8 +210,10 @@ export const Ebooks = () => {
                 return (
                   <button
                     key={cat.name}
+                    type="button"
                     onClick={() => setSelectedCategory(cat.name)}
-                    className={`shrink-0 px-4 py-2 rounded-full text-xs font-barlow font-bold uppercase tracking-wider transition-all flex items-center gap-2 border ${
+                    aria-pressed={isActive}
+                    className={`shrink-0 px-4 py-2 rounded-full text-xs font-barlow font-bold uppercase tracking-wider transition-all flex items-center gap-2 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED0417] ${
                       isActive
                         ? 'bg-[#ED0417] border-[#ED0417] text-white shadow-[0_0_15px_rgba(237,4,23,0.35)]'
                         : 'bg-[#141418] border-[#26262C] text-[#C5C7CA] hover:text-white hover:border-[#ED0417]/50'

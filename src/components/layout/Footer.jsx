@@ -1,222 +1,98 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, MessageCircle } from 'lucide-react';
+import {
+  Shield,
+  MessageCircle
+} from 'lucide-react';
+import { coachProfile } from '../../data/coach';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export const Footer = () => {
   return (
-    <footer className="w-full bg-[#080808] border-t border-[#292929] text-[#A6A6A6] relative z-10">
-      {/* Top Specular Line */}
-      <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#C5C7CA]/20 to-transparent"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
-          {/* Column 1: Brand & Tagline */}
-          <div className="lg:col-span-2">
-            <Link to="/" className="inline-block group mb-4">
+    <footer className="w-full bg-[#060606] border-t border-white/[0.08] text-[#A6A6A6] relative z-10 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E50924]/50 to-transparent"
+      />
+      <div className="page-shell py-6 sm:py-7">
+        <div className="flex flex-col items-center justify-between gap-5 lg:flex-row">
+          {/* Brand */}
+          <div className="flex flex-col items-center gap-1 lg:items-start">
+            <Link to="/" className="inline-block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E50924]">
               <img
                 src="/log.png"
                 alt="MOULD UP Logo"
-                className="h-10 sm:h-11 w-auto object-contain filter drop-shadow-[0_2px_12px_rgba(237,4,23,0.35)] group-hover:scale-105 transition-transform"
+                className="h-7 w-auto object-contain"
               />
             </Link>
-
-            <p className="font-barlow font-bold text-sm tracking-widest text-[#E50924] uppercase mb-3">
-              BUILD YOUR BODY. SHAPE YOUR MIND.
+            <p className="font-barlow text-[11px] font-bold uppercase tracking-[0.18em] text-[#E50924]">
+              Build your body. Shape your mind.
             </p>
-
-            <p className="text-sm text-[#A6A6A6] leading-relaxed max-w-sm mb-6">
-              Precision online body transformations, progressive overload biomechanics, and dedicated daily accountability. Engineered for serious athletes and working professionals.
-            </p>
-
-            <div className="flex items-center gap-3">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded bg-[#111111] border border-[#292929] flex items-center justify-center text-[#C5C7CA] hover:text-white hover:border-[#E50924] transition-colors"
-                aria-label="Instagram"
-              >
-                <span className="text-xs font-bold font-barlow">IG</span>
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded bg-[#111111] border border-[#292929] flex items-center justify-center text-[#C5C7CA] hover:text-white hover:border-[#E50924] transition-colors"
-                aria-label="YouTube"
-              >
-                <span className="text-xs font-bold font-barlow">YT</span>
-              </a>
-              <a
-                href="https://wa.me/916282853207"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded bg-[#111111] border border-[#292929] flex items-center justify-center text-[#C5C7CA] hover:text-emerald-400 hover:border-emerald-500 transition-colors"
-                aria-label="WhatsApp (+91 6282 853 207)"
-                title="Chat with Coach Arjun on WhatsApp (+91 6282 853 207)"
-              >
-                <MessageCircle className="w-4 h-4" />
-              </a>
-            </div>
-
-            <div className="mt-4 pt-4 border-t border-[#292929]/80 text-xs">
-              <span className="text-white font-barlow font-bold uppercase tracking-wide block">Head Coach Arjun Sivan</span>
-              <a
-                href="https://wa.me/916282853207"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1.5 mt-1"
-              >
-                <span>WhatsApp: +91 6282 853 207</span>
-              </a>
-            </div>
           </div>
 
-          {/* Column 2: Navigation */}
-          <div>
-            <h4 className="text-sm font-barlow font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E50924]"></span>
-              Navigation
-            </h4>
-            <ul className="space-y-2.5 text-xs font-inter">
-              <li>
-                <Link to="/" className="hover:text-white transition-colors">Home</Link>
-              </li>
-              <li>
-                <Link to="/about" className="hover:text-white transition-colors">About MOULD UP</Link>
-              </li>
-              <li>
-                <Link to="/coach" className="hover:text-white transition-colors">Meet Your Coach</Link>
-              </li>
-              <li>
-                <Link to="/transformations" className="hover:text-white transition-colors">Client Transformations</Link>
-              </li>
-              <li>
-                <Link to="/community" className="hover:text-white transition-colors">Fitness Connections</Link>
-              </li>
-              <li>
-                <Link to="/resources" className="hover:text-white transition-colors">Scientific Articles</Link>
-              </li>
-              <li>
-                <Link to="/contact" className="hover:text-white transition-colors">Contact Coaching Team</Link>
-              </li>
-            </ul>
-          </div>
+          {/* Horizontal Links */}
+          <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#A6A6A6]" aria-label="Footer navigation">
+            <Link to="/about" className="transition-colors hover:text-white">About</Link>
+            <Link to="/coach" className="transition-colors hover:text-white">Coach</Link>
+            <Link to="/transformations" className="transition-colors hover:text-white">Transformations</Link>
+            <Link to="/coaching" className="transition-colors hover:text-white">Coaching</Link>
+            <Link to="/ebooks" className="transition-colors hover:text-white">E-Books</Link>
+            <Link to="/bmi-calculator" className="transition-colors hover:text-white">BMI</Link>
+            <Link to="/community" className="transition-colors hover:text-white">Community</Link>
+            <Link to="/faq" className="transition-colors hover:text-white">FAQ</Link>
+            <Link to="/contact" className="transition-colors hover:text-white">Contact</Link>
+          </nav>
 
-          {/* Column 3: Coaching Plans */}
-          <div>
-            <h4 className="text-sm font-barlow font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E50924]"></span>
-              Coaching Tiers
-            </h4>
-            <ul className="space-y-2.5 text-xs font-inter">
-              <li>
-                <Link to="/coaching" className="hover:text-white transition-colors flex items-center justify-between">
-                  <span>2-Week Guidance</span>
-                  <span className="text-[#C5C7CA]">₹1,000</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/coaching" className="hover:text-white transition-colors flex items-center justify-between">
-                  <span>1-Month Coaching</span>
-                  <span className="text-[#C5C7CA]">₹1,599</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/coaching" className="hover:text-white transition-colors flex items-center justify-between">
-                  <span>3-Month Transformation</span>
-                  <span className="text-[#C5C7CA]">₹4,000</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/coaching" className="hover:text-white transition-colors flex items-center justify-between text-[#E50924] font-semibold">
-                  <span>6-Month Elite (Best Value)</span>
-                  <span>₹6,000</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/coaching" className="hover:text-white transition-colors flex items-center justify-between">
-                  <span>1-Year Mastery</span>
-                  <span className="text-[#C5C7CA]">₹10,000</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Tools & Digital Store */}
-          <div>
-            <h4 className="text-sm font-barlow font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E50924]"></span>
-              Tools & Masterclasses
-            </h4>
-            <ul className="space-y-2.5 text-xs font-inter">
-              <li>
-                <Link to="/bmi-calculator" className="hover:text-white transition-colors">
-                  Interactive BMI Calculator
-                </Link>
-              </li>
-              <li>
-                <Link to="/faq" className="hover:text-white transition-colors">
-                  Predefined FAQ Assistant
-                </Link>
-              </li>
-              <li>
-                <Link to="/ebooks" className="hover:text-white transition-colors">
-                  E-Book Digital Store
-                </Link>
-              </li>
-              <li>
-                <Link to="/ebooks/beginner-blueprint" className="hover:text-white transition-colors">
-                  Beginner Barbell Blueprint
-                </Link>
-              </li>
-              <li>
-                <Link to="/ebooks/hypertrophy-masterclass" className="hover:text-white transition-colors">
-                  Hypertrophy Masterclass
-                </Link>
-              </li>
-              <li>
-                <Link to="/cart" className="hover:text-white transition-colors">
-                  Cart & Digital Checkout
-                </Link>
-              </li>
-            </ul>
+          {/* Social & WhatsApp */}
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/[0.1] bg-[#111111] text-[11px] font-bold font-barlow text-[#C5C7CA] transition-colors hover:border-[#E50924] hover:text-white"
+              aria-label="MOULD UP on Instagram"
+            >
+              IG
+            </a>
+            <a
+              href="https://youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/[0.1] bg-[#111111] text-[11px] font-bold font-barlow text-[#C5C7CA] transition-colors hover:border-[#E50924] hover:text-white"
+              aria-label="MOULD UP on YouTube"
+            >
+              YT
+            </a>
+            <a
+              href={coachProfile.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-white/[0.1] bg-[#111111] px-2.5 text-[11px] text-emerald-400 transition-colors hover:border-emerald-500/60 hover:text-emerald-300"
+              aria-label={`Chat with ${coachProfile.name} on WhatsApp`}
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              <span>{coachProfile.phone}</span>
+            </a>
           </div>
         </div>
 
-        {/* Fitness & Medical Disclaimer */}
-        <div className="mt-12 p-4 rounded bg-[#111111] border border-[#292929] text-[11px] text-[#A6A6A6] leading-relaxed">
-          <div className="flex items-center gap-2 text-white font-bold font-barlow uppercase tracking-wider mb-1">
-            <Shield className="w-3.5 h-3.5 text-[#E50924]" />
-            <span>Health & Fitness Disclaimer</span>
-          </div>
-          <p>
-            The content, training routines, and nutrition guidance provided by MOULD UP are intended solely for educational, physical fitness, and general wellness purposes. They do not constitute formal medical diagnosis, physical therapy, or healthcare prescription. Always consult a qualified physician prior to commencing any strenuous exercise program or aggressive dietary modification.
+        {/* Legal Bar */}
+        <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/[0.08] pt-4 text-[11px] text-[#8E8E93] sm:flex-row">
+          <p className="flex items-center gap-1.5">
+            <Shield className="h-3 w-3 text-[#E50924] shrink-0" />
+            <span>© {CURRENT_YEAR} MOULD UP. Educational fitness guidance only.</span>
           </p>
-        </div>
-
-        {/* Bottom Legal & Copyright Bar */}
-        <div className="mt-8 pt-8 border-t border-[#292929] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#A6A6A6]">
-          <p>© {CURRENT_YEAR} MOULD UP. All rights reserved. Precision Fitness Architecture.</p>
-
-          <div className="flex flex-wrap items-center gap-6">
-            <Link to="/contact" className="hover:text-white transition-colors">
-              Privacy Policy
-            </Link>
-            <Link to="/contact" className="hover:text-white transition-colors">
-              Terms & Conditions
-            </Link>
-            <Link to="/contact" className="hover:text-white transition-colors">
-              Refund Policy
-            </Link>
-            <Link to="/contact" className="hover:text-white transition-colors">
-              Support
-            </Link>
+          <div className="flex items-center gap-4">
+            <Link to="/contact" className="transition-colors hover:text-white">Privacy</Link>
+            <Link to="/contact" className="transition-colors hover:text-white">Terms</Link>
+            <Link to="/contact" className="transition-colors hover:text-white">Refunds</Link>
+            <Link to="/contact" className="transition-colors hover:text-white">Support</Link>
           </div>
         </div>
       </div>
     </footer>
   );
 };
+
+export default Footer;

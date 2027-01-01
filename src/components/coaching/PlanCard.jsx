@@ -1,86 +1,94 @@
-import React from 'react';
-import { Check, ArrowRight, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import { Check, ArrowRight, ChevronDown } from 'lucide-react';
 import { formatINR } from '../../utils/currency';
 import { Button } from '../common/Button';
 
+const VISIBLE_FEATURES = 4;
+
 export const PlanCard = ({ plan, onSelect, selected = false }) => {
+  const [expanded, setExpanded] = useState(false);
+  const features = plan.features || [];
+  const hasMore = features.length > VISIBLE_FEATURES;
+  const shownFeatures = expanded ? features : features.slice(0, VISIBLE_FEATURES);
+
   return (
     <div
-      className={`relative flex flex-col justify-between p-6 sm:p-8 rounded bg-[#111111] border transition-all duration-300 ${
+      className={`flex h-full flex-col justify-between p-5 rounded-xl border transition-colors duration-200 ${
         plan.popular
-          ? 'border-[#E50924] shadow-[0_0_30px_rgba(229,9,36,0.22)] ring-1 ring-[#E50924]'
-          : 'border-[#292929] hover:border-[#C5C7CA]/40 hover:bg-[#141414]'
+          ? 'border-[#E50924]/70 bg-[#120b0c]'
+          : 'border-white/[0.08] bg-[#0D0D0D] hover:border-white/[0.2]'
       }`}
     >
-      {/* Top highlight line */}
-      {plan.popular ? (
-        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#A8071C] via-[#E50924] to-[#ff6b6b] rounded-t"></div>
-      ) : (
-        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#C5C7CA]/20 to-transparent rounded-t"></div>
-      )}
-
-      {/* Popular / Best Value Badge */}
-      {plan.badge && (
-        <div className="mb-4">
-          <span
-            className={`inline-block px-3 py-1 rounded text-[11px] font-barlow font-bold uppercase tracking-widest ${
-              plan.popular
-                ? 'bg-[#E50924] text-white shadow-[0_0_12px_rgba(229,9,36,0.4)]'
-                : 'bg-[#171717] border border-[#292929] text-[#C5C7CA]'
-            }`}
-          >
-            {plan.badge}
-          </span>
-        </div>
-      )}
-
       <div>
-        <h3 className="text-2xl font-barlow font-bold uppercase text-white tracking-wide mb-2">
-          {plan.name}
-        </h3>
-        <p className="text-xs text-[#A6A6A6] min-h-[36px] leading-relaxed mb-6">
+        <div className="flex items-start justify-between gap-2 mb-1.5">
+          <h3 className="text-lg font-semibold tracking-tight text-white">
+            {plan.name}
+          </h3>
+          {plan.badge && (
+            <span
+              className={`shrink-0 rounded px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
+                plan.popular
+                  ? 'bg-[#E50924] text-white'
+                  : 'bg-white/[0.06] text-[#A6A6A6]'
+              }`}
+            >
+              {plan.badge}
+            </span>
+          )}
+        </div>
+
+        <p className="text-xs text-[#8A8A8A] leading-relaxed line-clamp-2 mb-4">
           {plan.description}
         </p>
 
-        {/* Pricing */}
-        <div className="p-4 rounded bg-[#0B0B0B] border border-[#292929] mb-6 flex items-baseline justify-between">
-          <div>
-            <span className="text-3xl sm:text-4xl font-barlow font-extrabold text-white tracking-tight">
-              {formatINR(plan.price)}
+        <div className="flex items-baseline gap-1.5 pb-4 mb-4 border-b border-white/[0.07]">
+          <span className="text-3xl font-semibold tracking-tight text-white tabular-nums">
+            {formatINR(plan.price)}
+          </span>
+          <span className="text-xs text-[#7A7A7A]">/ {plan.duration}</span>
+        </div>
+
+        <ul className="space-y-2 mb-4">
+          {shownFeatures.map((feat, idx) => (
+            <li
+              key={idx}
+              className="flex items-start gap-2 text-xs text-[#CFCFCF] leading-snug"
+            >
+              <Check className="w-3.5 h-3.5 text-[#E50924] shrink-0 mt-0.5" />
+              <span>{feat}</span>
+            </li>
+          ))}
+        </ul>
+
+        {hasMore && (
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#9A9A9A] hover:text-white transition-colors mb-4"
+          >
+            <span>
+              {expanded
+                ? 'Show less'
+                : `+${features.length - VISIBLE_FEATURES} more features`}
             </span>
-            <span className="text-xs text-[#A6A6A6] ml-2">/ {plan.duration}</span>
-          </div>
-          <ShieldCheck className="w-5 h-5 text-[#E50924]" />
-        </div>
-
-        {/* Features list */}
-        <div className="space-y-3 mb-8">
-          <p className="text-xs font-barlow font-bold uppercase tracking-wider text-[#C5C7CA]">
-            What's Included:
-          </p>
-          <ul className="space-y-2.5">
-            {plan.features.map((feat, idx) => (
-              <li key={idx} className="flex items-start gap-2.5 text-xs text-[#E5E2E1] leading-relaxed">
-                <span className="p-0.5 rounded-full bg-[#E50924]/20 text-[#E50924] shrink-0 mt-0.5">
-                  <Check className="w-3 h-3" />
-                </span>
-                <span>{feat}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+            <ChevronDown
+              className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                expanded ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+        )}
       </div>
 
-      <div className="pt-4 border-t border-[#292929]/70 mt-auto">
-        <Button
-          onClick={() => onSelect(plan)}
-          variant={plan.popular ? 'primary' : 'secondary'}
-          className="w-full"
-          icon={ArrowRight}
-        >
-          {selected ? 'Selected Plan' : `Enroll in ${plan.name}`}
-        </Button>
-      </div>
+      <Button
+        onClick={() => onSelect(plan)}
+        variant={plan.popular ? 'primary' : 'secondary'}
+        size="sm"
+        className="w-full mt-auto"
+        icon={ArrowRight}
+      >
+        {selected ? 'Selected Plan' : 'Choose Plan'}
+      </Button>
     </div>
   );
 };

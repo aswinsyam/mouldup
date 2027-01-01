@@ -6,8 +6,8 @@ export const Button = ({
   to,
   href,
   onClick,
-  variant = 'primary', // 'primary' | 'secondary' | 'ghost' | 'outline-red'
-  size = 'md', // 'sm' | 'md' | 'lg'
+  variant = 'primary',
+  size = 'md',
   className = '',
   type = 'button',
   disabled = false,
@@ -15,20 +15,23 @@ export const Button = ({
   iconPosition = 'right',
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-barlow font-bold uppercase tracking-wider transition-all duration-300 rounded focus:outline-none focus:ring-2 focus:ring-[#E50924]/50 disabled:opacity-50 disabled:cursor-not-allowed select-none';
+  const baseStyles =
+    'inline-flex items-center justify-center gap-2 font-medium tracking-[0.02em] rounded-md transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E50924] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] disabled:opacity-50 disabled:cursor-not-allowed select-none leading-none';
 
   const variants = {
-    primary: 'bg-[#E50924] hover:bg-[#A8071C] text-white hover:shadow-[0_0_20px_rgba(229,9,36,0.35)] active:translate-y-0.5',
-    secondary: 'bg-transparent border border-[#292929] text-[#C5C7CA] hover:border-[#C5C7CA] hover:text-white hover:bg-[#171717] active:translate-y-0.5',
-    'outline-red': 'bg-transparent border border-[#E50924] text-[#E50924] hover:bg-[#E50924] hover:text-white hover:shadow-[0_0_16px_rgba(229,9,36,0.3)]',
-    ghost: 'bg-transparent text-[#A6A6A6] hover:text-white hover:bg-[#171717]/60',
-    dark: 'bg-[#171717] border border-[#292929] text-white hover:border-[#E50924]/60 hover:bg-[#201f1f]'
+    primary: 'bg-[#E50924] hover:bg-[#c8071e] text-white',
+    secondary:
+      'bg-transparent border border-white/[0.14] text-[#E5E2E1] hover:border-white/[0.3] hover:text-white hover:bg-white/[0.04]',
+    'outline-red':
+      'bg-transparent border border-[#E50924]/60 text-[#E50924] hover:bg-[#E50924] hover:text-white',
+    ghost: 'bg-transparent text-[#A6A6A6] hover:text-white hover:bg-white/[0.05]',
+    dark: 'bg-[#121212] border border-white/[0.09] text-white hover:border-white/[0.22] hover:bg-[#181818]'
   };
 
   const sizes = {
-    sm: 'text-xs px-3.5 py-1.5 gap-1.5',
-    md: 'text-sm px-6 py-2.5 gap-2',
-    lg: 'text-base px-8 py-3.5 gap-2.5'
+    sm: 'text-xs px-3.5 py-2 gap-1.5 min-h-[2.25rem]',
+    md: 'text-sm px-5 py-2.5 gap-2 min-h-[2.75rem]',
+    lg: 'text-base px-6 py-3.5 gap-2.5 min-h-[3.25rem]'
   };
 
   const classes = `${baseStyles} ${variants[variant] || variants.primary} ${sizes[size] || sizes.md} ${className}`;
@@ -63,3 +66,5 @@ export const Button = ({
     </button>
   );
 };
+
+export default Button;

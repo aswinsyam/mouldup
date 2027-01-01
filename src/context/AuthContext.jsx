@@ -42,6 +42,9 @@ export const AuthProvider = ({ children }) => {
   };
 
   const toggleMembershipDemo = () => {
+    // Development-only test control. Never available in the production build.
+    if (!import.meta.env.DEV) return;
+
     setUser((prev) => {
       if (!prev) {
         return {

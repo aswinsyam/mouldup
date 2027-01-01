@@ -12,7 +12,7 @@ export const Signup = () => {
     phone: '',
     password: '',
     confirmPassword: '',
-    acceptTerms: false,
+    acceptTerms: false
   });
 
   const [errors, setErrors] = useState({});
@@ -21,11 +21,11 @@ export const Signup = () => {
   const { signup } = useAuth();
   const navigate = useNavigate();
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
+  const handleChange = (event) => {
+    const { name, value, type, checked } = event.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value,
+      [name]: type === 'checkbox' ? checked : value
     }));
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: null }));
@@ -38,7 +38,7 @@ export const Signup = () => {
     if (!formData.email.trim()) {
       newErrors.email = 'Email address is required.';
     } else if (!validateEmail(formData.email)) {
-      newErrors.email = 'Please provide a valid email address.';
+      newErrors.email = 'Please provide a valid email format.';
     }
     if (formData.phone && !validatePhone(formData.phone)) {
       newErrors.phone = 'Please provide a valid 10-digit mobile number.';
@@ -56,8 +56,8 @@ export const Signup = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
     if (!validate()) return;
 
     setLoading(true);
@@ -69,137 +69,177 @@ export const Signup = () => {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8 bg-[#050505]">
-      <div className="w-full max-w-md p-8 rounded bg-[#111111] border border-[#292929] shadow-2xl">
-        <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-full bg-[#E50924]/10 border border-[#E50924] flex items-center justify-center text-[#E50924] mx-auto mb-4">
-            <User className="w-6 h-6" />
+    <div className="flex min-h-[85vh] items-center justify-center px-4 py-16 sm:px-6 lg:px-8">
+      <div className="w-full max-w-md rounded-lg border border-[#292929] bg-[#111111] p-6 shadow-2xl sm:p-8">
+        <div className="mb-8 text-center">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#E50924]/10 border border-[#E50924] text-[#E50924]">
+            <User className="h-6 w-6" />
           </div>
-          <h1 className="text-3xl font-barlow font-bold uppercase text-white tracking-wide">
-            ATHLETE REGISTRATION
+          <h1 className="text-3xl font-barlow font-bold uppercase tracking-wide text-white">
+            Athlete Registration
           </h1>
-          <p className="text-xs text-[#A6A6A6] mt-1 font-inter">
+          <p className="mt-1 font-inter text-xs text-[#A6A6A6]">
             Create your account to unlock MOULD UP resources
           </p>
         </div>
 
+        <div className="mb-5 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed text-[#C5C7CA]">
+          <strong className="text-amber-300">Prototype demo:</strong> creating an account
+          creates a simulated visitor session for evaluation. It is not a payment or
+          subscription.
+        </div>
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-barlow font-bold uppercase tracking-wider text-[#C5C7CA] mb-1">
+            <label htmlFor="name" className="form-label">
               Full Name *
             </label>
             <div className="relative">
-              <User className="w-4 h-4 text-[#A6A6A6] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A6A6A6]" />
               <input
+                id="name"
                 type="text"
                 name="name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="e.g. Karan Singhania"
-                className={`w-full pl-10 pr-4 py-2.5 rounded bg-[#0B0B0B] border text-white text-sm focus:outline-none focus:border-[#C5C7CA] transition-colors ${
-                  errors.name ? 'border-[#E50924]' : 'border-[#292929]'
-                }`}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'name-error' : undefined}
+                className={`form-input pl-10 pr-4 ${errors.name ? 'border-[#E50924]' : ''}`}
               />
             </div>
-            {errors.name && <p className="text-xs text-[#E50924] mt-1">{errors.name}</p>}
+            {errors.name && (
+              <p id="name-error" className="form-error">
+                {errors.name}
+              </p>
+            )}
           </div>
 
           <div>
-            <label className="block text-xs font-barlow font-bold uppercase tracking-wider text-[#C5C7CA] mb-1">
+            <label htmlFor="email" className="form-label">
               Email Address *
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[#A6A6A6] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A6A6A6]" />
               <input
+                id="email"
                 type="email"
-                name="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="name@domain.com"
-                className={`w-full pl-10 pr-4 py-2.5 rounded bg-[#0B0B0B] border text-white text-sm focus:outline-none focus:border-[#C5C7CA] transition-colors ${
-                  errors.email ? 'border-[#E50924]' : 'border-[#292929]'
-                }`}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'email-error' : undefined}
+                className={`form-input pl-10 pr-4 ${errors.email ? 'border-[#E50924]' : ''}`}
               />
             </div>
-            {errors.email && <p className="text-xs text-[#E50924] mt-1">{errors.email}</p>}
+            {errors.email && (
+              <p id="email-error" className="form-error">
+                {errors.email}
+              </p>
+            )}
           </div>
 
           <div>
-            <label className="block text-xs font-barlow font-bold uppercase tracking-wider text-[#C5C7CA] mb-1">
+            <label htmlFor="phone" className="form-label">
               Mobile Phone (Optional)
             </label>
             <div className="relative">
-              <Phone className="w-4 h-4 text-[#A6A6A6] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A6A6A6]" />
               <input
+                id="phone"
                 type="tel"
-                name="phone"
+                autoComplete="tel"
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="10-digit number"
-                className="w-full pl-10 pr-4 py-2.5 rounded bg-[#0B0B0B] border border-[#292929] text-white text-sm focus:outline-none focus:border-[#C5C7CA]"
+                aria-invalid={Boolean(errors.phone)}
+                aria-describedby={errors.phone ? 'phone-error' : undefined}
+                className={`form-input pl-10 pr-4 ${errors.phone ? 'border-[#E50924]' : ''}`}
               />
             </div>
-            {errors.phone && <p className="text-xs text-[#E50924] mt-1">{errors.phone}</p>}
+            {errors.phone && (
+              <p id="phone-error" className="form-error">
+                {errors.phone}
+              </p>
+            )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-barlow font-bold uppercase tracking-wider text-[#C5C7CA] mb-1">
+              <label htmlFor="password" className="form-label">
                 Password *
               </label>
-              <div className="relative">
-                <input
-                  type="password"
-                  name="password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  placeholder="Min 6 chars"
-                  className={`w-full px-3 py-2.5 rounded bg-[#0B0B0B] border text-white text-sm focus:outline-none focus:border-[#C5C7CA] ${
-                    errors.password ? 'border-[#E50924]' : 'border-[#292929]'
-                  }`}
-                />
-              </div>
-              {errors.password && <p className="text-xs text-[#E50924] mt-1">{errors.password}</p>}
+              <input
+                id="password"
+                type="password"
+                name="password"
+                autoComplete="new-password"
+                value={formData.password}
+                onChange={handleChange}
+                placeholder="Min 6 chars"
+                aria-invalid={Boolean(errors.password)}
+                aria-describedby={errors.password ? 'password-error' : undefined}
+                className={`form-input px-3 ${errors.password ? 'border-[#E50924]' : ''}`}
+              />
+              {errors.password && (
+                <p id="password-error" className="form-error">
+                  {errors.password}
+                </p>
+              )}
             </div>
 
             <div>
-              <label className="block text-xs font-barlow font-bold uppercase tracking-wider text-[#C5C7CA] mb-1">
+              <label htmlFor="confirmPassword" className="form-label">
                 Confirm *
               </label>
-              <div className="relative">
-                <input
-                  type="password"
-                  name="confirmPassword"
-                  value={formData.confirmPassword}
-                  onChange={handleChange}
-                  placeholder="Re-enter password"
-                  className={`w-full px-3 py-2.5 rounded bg-[#0B0B0B] border text-white text-sm focus:outline-none focus:border-[#C5C7CA] ${
-                    errors.confirmPassword ? 'border-[#E50924]' : 'border-[#292929]'
-                  }`}
-                />
-              </div>
+              <input
+                id="confirmPassword"
+                type="password"
+                name="confirmPassword"
+                autoComplete="new-password"
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                placeholder="Re-enter password"
+                aria-invalid={Boolean(errors.confirmPassword)}
+                aria-describedby={errors.confirmPassword ? 'confirm-password-error' : undefined}
+                className={`form-input px-3 ${errors.confirmPassword ? 'border-[#E50924]' : ''}`}
+              />
               {errors.confirmPassword && (
-                <p className="text-xs text-[#E50924] mt-1">{errors.confirmPassword}</p>
+                <p id="confirm-password-error" className="form-error">
+                  {errors.confirmPassword}
+                </p>
               )}
             </div>
           </div>
 
           {/* Terms checkbox */}
           <div>
-            <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[#A6A6A6] mt-2">
+            <label htmlFor="acceptTerms" className="flex cursor-pointer items-start gap-2.5 text-xs text-[#A6A6A6] mt-2">
               <input
+                id="acceptTerms"
                 type="checkbox"
                 name="acceptTerms"
                 checked={formData.acceptTerms}
                 onChange={handleChange}
-                className="mt-0.5 rounded bg-[#0B0B0B] border-[#292929] text-[#E50924] focus:ring-0"
+                aria-invalid={Boolean(errors.acceptTerms)}
+                aria-describedby={errors.acceptTerms ? 'terms-error' : undefined}
+                className="mt-0.5 rounded border-[#292929] bg-[#0B0B0B] text-[#E50924] focus:ring-0"
               />
               <span>
-                I agree to the <Link to="/contact" className="text-white underline">Terms & Conditions</Link> and understand that physical transformation requires adherence to health standards.
+                I agree to the{' '}
+                <Link to="/contact" className="text-white underline">
+                  Terms &amp; Conditions
+                </Link>{' '}
+                and understand that physical transformation requires adherence to health
+                standards.
               </span>
             </label>
             {errors.acceptTerms && (
-              <p className="text-xs text-[#E50924] mt-1">{errors.acceptTerms}</p>
+              <p id="terms-error" className="form-error">
+                {errors.acceptTerms}
+              </p>
             )}
           </div>
 
@@ -216,9 +256,9 @@ export const Signup = () => {
           </div>
         </form>
 
-        <div className="mt-6 pt-6 border-t border-[#292929] text-center text-xs text-[#A6A6A6]">
+        <div className="mt-6 border-t border-[#292929] pt-6 text-center text-xs text-[#A6A6A6]">
           <span>Already have an account? </span>
-          <Link to="/login" className="text-[#E50924] font-bold uppercase hover:underline">
+          <Link to="/login" className="font-bold uppercase text-[#E50924] hover:underline">
             Sign In
           </Link>
         </div>
@@ -226,3 +266,5 @@ export const Signup = () => {
     </div>
   );
 };
+
+export default Signup;

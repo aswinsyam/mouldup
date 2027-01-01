@@ -1,651 +1,434 @@
-import React, { useState, useRef } from 'react';
-import { calculateTDEE, WA_COACH_NUMBER } from '../../utils/calorieCalculator';
-import {
-  User,
-  Activity,
-  Dumbbell,
-  Calculator,
-  ArrowRight,
-  Info,
-  Clock,
-  Footprints,
-  Lock,
-  MessageCircle,
-  ChevronDown,
-} from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { calculateTDEE } from '../../utils/calorieCalculator';
+import { ArrowUpRight, AlertCircle, RotateCcw } from 'lucide-react';
 
 const DEFAULT_INPUTS = {
   sex: 'm',
-  age: '28',
-  heightCm: '172',
-  weightKg: '78',
+  age: 28,
+  heightCm: 172,
+  weightKg: 78,
   bodyFat: '',
   jobFactor: '1.20',
-  steps: '8000',
+  steps: 8000,
   sits3h: false,
   met: '4.5',
-  sessionsPerWeek: '4',
-  minutesPerSession: '60',
+  sessionsPerWeek: 4,
+  minutesPerSession: 60,
   surplusBase: '0.07',
   isMedicalBlocked: false,
 };
 
+const PillGroup = ({ options, value, onChange, name }) => (
+  <div
+    role="radiogroup"
+    aria-label={name}
+    className="grid gap-1.5 rounded-lg bg-[#141414] p-1 border border-white/[0.07]"
+    style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
+  >
+    {options.map((opt) => {
+      const active = String(value) === String(opt.value);
+      return (
+        <button
+          key={opt.value}
+          type="button"
+          role="radio"
+          aria-checked={active}
+          onClick={() => onChange(opt.value)}
+          className={`rounded-md px-2 py-2 text-xs font-medium transition-all duration-150 whitespace-nowrap ${
+            active
+              ? 'bg-[#E50924] text-white'
+              : 'text-[#9A9A9A] hover:text-white hover:bg-white/[0.04]'
+          }`}
+        >
+          {opt.label}
+        </button>
+      );
+    })}
+  </div>
+);
+
+const SliderField = ({
+  id,
+  label,
+  value,
+  unit,
+  min,
+  max,
+  step = 1,
+  onChange,
+}) => (
+  <div className="space-y-2">
+    <div className="flex items-center justify-between gap-3">
+      <label htmlFor={id} className="text-xs font-medium text-[#A6A6A6]">
+        {label}
+      </label>
+      <div className="flex items-center gap-1 rounded-md bg-[#141414] border border-white/[0.08] px-2.5 py-1">
+        <input
+          id={id}
+          type="number"
+          inputMode="numeric"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-14 bg-transparent text-right text-xs font-semibold text-white tabular-nums focus:outline-none"
+        />
+        {unit && <span className="text-[11px] text-[#7A7A7A]">{unit}</span>}
+      </div>
+    </div>
+    <input
+      type="range"
+      min={min}
+      max={max}
+      step={step}
+      value={Number(value) || min}
+      onChange={(e) => onChange(Number(e.target.value))}
+      aria-label={label}
+      className="w-full h-1.5 rounded-full bg-white/[0.1] appearance-none cursor-pointer accent-[#E50924]"
+    />
+  </div>
+);
+
 export const BMICalculatorWidget = () => {
-  // Inputs (seeded from defaults so the mount calculation is reproducible)
-  const [sex, setSex] = useState(DEFAULT_INPUTS.sex);
-  const [age, setAge] = useState(DEFAULT_INPUTS.age);
-  const [heightCm, setHeightCm] = useState(DEFAULT_INPUTS.heightCm);
-  const [weightKg, setWeightKg] = useState(DEFAULT_INPUTS.weightKg);
-  const [bodyFat, setBodyFat] = useState(DEFAULT_INPUTS.bodyFat);
-  const [jobFactor, setJobFactor] = useState(DEFAULT_INPUTS.jobFactor);
-  const [steps, setSteps] = useState(DEFAULT_INPUTS.steps);
-  const [sits3h, setSits3h] = useState(DEFAULT_INPUTS.sits3h);
-  const [met, setMet] = useState(DEFAULT_INPUTS.met);
-  const [sessionsPerWeek, setSessionsPerWeek] = useState(
-    DEFAULT_INPUTS.sessionsPerWeek
-  );
-  const [minutesPerSession, setMinutesPerSession] = useState(
-    DEFAULT_INPUTS.minutesPerSession
-  );
-  const [surplusBase, setSurplusBase] = useState(DEFAULT_INPUTS.surplusBase);
-  const [isMedicalBlocked, setIsMedicalBlocked] = useState(
-    DEFAULT_INPUTS.isMedicalBlocked
-  );
+  const [inputs, setInputs] = useState(DEFAULT_INPUTS);
+  const [selectedGoal, setSelectedGoal] = useState('fatLoss');
 
-  // Results & Errors
-  const [result, setResult] = useState(() => {
-    const initial = calculateTDEE(DEFAULT_INPUTS);
-    return initial.error ? null : initial;
-  });
-  const [error, setError] = useState(() => {
-    const initial = calculateTDEE(DEFAULT_INPUTS);
-    return initial.error ? initial.error : '';
-  });
-  const resultRef = useRef(null);
-
-  const runCalculation = (scrollToResult = false) => {
-    setError('');
-
-    const res = calculateTDEE({
-      sex,
-      age,
-      heightCm,
-      weightKg,
-      bodyFat,
-      jobFactor,
-      steps,
-      sits3h,
-      met,
-      sessionsPerWeek,
-      minutesPerSession,
-      surplusBase,
-      isMedicalBlocked,
-    });
-
-    if (res.error) {
-      setError(res.error);
-      setResult(null);
-    } else {
-      setResult(res);
-      setError('');
-      if (scrollToResult) {
-        setTimeout(() => {
-          resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 100);
-      }
-    }
+  const update = (key, val) => {
+    setInputs((prev) => ({ ...prev, [key]: val }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    runCalculation(true);
+  const reset = () => {
+    setInputs(DEFAULT_INPUTS);
+    setSelectedGoal('fatLoss');
   };
+
+  const result = useMemo(() => calculateTDEE(inputs), [inputs]);
+
+  const tefKcal = result.error
+    ? 0
+    : Math.max(0, result.tdee - (result.baseMovement + result.stepKcal + result.trainKcal));
+
+  const breakdown = result.error
+    ? []
+    : [
+        { label: 'BMR', value: result.bmr, color: 'bg-white/80' },
+        {
+          label: 'Activity',
+          value: Math.max(0, result.baseMovement - result.bmr),
+          color: 'bg-[#A6A6A6]',
+        },
+        { label: 'Steps', value: result.stepKcal, color: 'bg-[#E50924]/70' },
+        { label: 'Training', value: result.trainKcal, color: 'bg-[#E50924]' },
+        { label: 'TEF', value: tefKcal, color: 'bg-white/30' },
+      ];
+
+  const totalBreakdown = breakdown.reduce((sum, item) => sum + item.value, 0) || 1;
 
   return (
-    <div className="w-full text-white font-inter">
-      {/* ========================================================
-          MASTER CALCULATOR CARD (MATCHING USER MOCKUP EXACTLY)
-      ======================================================== */}
-      <div className="relative rounded-3xl bg-[#0c0d11]/95 border border-white/10 shadow-[0_0_50px_rgba(237,4,23,0.12),0_25px_60px_rgba(0,0,0,0.95)] overflow-hidden">
-        {/* Ambient Top Red Edge Glow */}
-        <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#ED0417]/70 to-transparent" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-14 bg-[#ED0417]/12 blur-2xl pointer-events-none" />
-
-        <form onSubmit={handleSubmit}>
-          {/* 3-COLUMN INPUT GRID */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
-            {/* COLUMN 1: YOUR DETAILS */}
-            <div className="p-6 sm:p-7 flex flex-col justify-between">
-              <div>
-                {/* Column Header */}
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-[#ED0417] text-white flex items-center justify-center shadow-[0_0_15px_rgba(237,4,23,0.4)] shrink-0">
-                    <User className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h2 className="font-barlow font-bold text-lg text-white uppercase tracking-wide leading-tight">
-                      Your Details
-                    </h2>
-                    <p className="text-xs text-[#8E8E93]">
-                      Basic information about you
-                    </p>
-                  </div>
-                </div>
-
-                {/* Form Fields */}
-                <div className="space-y-4">
-                  {/* Row 1: Sex & Age */}
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label htmlFor="user-sex" className="block text-xs text-[#8E8E93] font-medium mb-1.5">
-                        Sex
-                      </label>
-                      <div className="relative">
-                        <select
-                          id="user-sex"
-                          value={sex}
-                          onChange={(e) => setSex(e.target.value)}
-                          className="w-full bg-[#131418] border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#ED0417] appearance-none cursor-pointer pr-8 transition-colors"
-                        >
-                          <option value="m">Male</option>
-                          <option value="f">Female</option>
-                        </select>
-                        <ChevronDown className="w-4 h-4 text-[#8E8E93] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label htmlFor="user-age" className="block text-xs text-[#8E8E93] font-medium mb-1.5">
-                        Age
-                      </label>
-                      <input
-                        id="user-age"
-                        type="number"
-                        inputMode="numeric"
-                        min="18"
-                        max="99"
-                        value={age}
-                        onChange={(e) => setAge(e.target.value)}
-                        placeholder="28"
-                        className="w-full bg-[#131418] border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#555] focus:outline-none focus:border-[#ED0417] transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Row 2: Height & Weight */}
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label htmlFor="user-ht" className="block text-xs text-[#8E8E93] font-medium mb-1.5">
-                        Height (cm)
-                      </label>
-                      <input
-                        id="user-ht"
-                        type="number"
-                        inputMode="decimal"
-                        value={heightCm}
-                        onChange={(e) => setHeightCm(e.target.value)}
-                        placeholder="172"
-                        className="w-full bg-[#131418] border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#555] focus:outline-none focus:border-[#ED0417] transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="user-wt" className="block text-xs text-[#8E8E93] font-medium mb-1.5">
-                        Weight (kg)
-                      </label>
-                      <input
-                        id="user-wt"
-                        type="number"
-                        inputMode="decimal"
-                        value={weightKg}
-                        onChange={(e) => setWeightKg(e.target.value)}
-                        placeholder="78"
-                        className="w-full bg-[#131418] border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#555] focus:outline-none focus:border-[#ED0417] transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Row 3: Body Fat % (optional) */}
-                  <div>
-                    <label htmlFor="user-bf" className="block text-xs text-[#8E8E93] font-medium mb-1.5">
-                      Body fat % (optional)
-                    </label>
-                    <input
-                      id="user-bf"
-                      type="number"
-                      inputMode="decimal"
-                      step="any"
-                      min="3"
-                      max="60"
-                      value={bodyFat}
-                      onChange={(e) => setBodyFat(e.target.value)}
-                      placeholder="Leave blank if unknown"
-                      className="w-full bg-[#131418] border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#555] focus:outline-none focus:border-[#ED0417] transition-colors"
-                    />
-                    <div className="flex items-center gap-1.5 text-[11px] text-[#8E8E93] mt-2">
-                      <Info className="w-3.5 h-3.5 text-[#8E8E93] shrink-0" />
-                      <span>Blank: we estimate it from BMI, age and sex (less accurate).</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* COLUMN 2: DAILY ACTIVITY */}
-            <div className="p-6 sm:p-7 flex flex-col justify-between">
-              <div>
-                {/* Column Header */}
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-[#ED0417] text-white flex items-center justify-center shadow-[0_0_15px_rgba(237,4,23,0.4)] shrink-0">
-                    <Activity className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h2 className="font-barlow font-bold text-lg text-white uppercase tracking-wide leading-tight">
-                      Daily Activity
-                    </h2>
-                    <p className="text-xs text-[#8E8E93]">
-                      Your day-to-day movement level
-                    </p>
-                  </div>
-                </div>
-
-                {/* Form Fields */}
-                <div className="space-y-4">
-                  {/* Your day-to-day */}
-                  <div>
-                    <label htmlFor="act-job" className="block text-xs text-[#8E8E93] font-medium mb-1.5">
-                      Your day-to-day
-                    </label>
-                    <div className="relative">
-                      <select
-                        id="act-job"
-                        value={jobFactor}
-                        onChange={(e) => setJobFactor(e.target.value)}
-                        className="w-full bg-[#131418] border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#ED0417] appearance-none cursor-pointer pr-8 transition-colors"
-                      >
-                        <option value="1.10">Desk job, mostly sitting</option>
-                        <option value="1.20">Mixed or standing</option>
-                        <option value="1.30">On my feet all day</option>
-                      </select>
-                      <ChevronDown className="w-4 h-4 text-[#8E8E93] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    </div>
-                  </div>
-
-                  {/* Average steps per day */}
-                  <div>
-                    <label htmlFor="act-steps" className="block text-xs text-[#8E8E93] font-medium mb-1.5">
-                      Average steps per day
-                    </label>
-                    <div className="relative">
-                      <Footprints className="w-4 h-4 text-[#8E8E93] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        id="act-steps"
-                        type="number"
-                        inputMode="numeric"
-                        min="0"
-                        max="50000"
-                        step="500"
-                        value={steps}
-                        onChange={(e) => setSteps(e.target.value)}
-                        placeholder="8000"
-                        className="w-full bg-[#131418] border border-white/10 rounded-lg pl-9 pr-3 py-2.5 text-sm text-white placeholder-[#555] focus:outline-none focus:border-[#ED0417] transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Sits 3h checkbox */}
-                  <div className="pt-2">
-                    <label className="flex items-center gap-3 cursor-pointer text-xs sm:text-sm text-[#C5C7CA] select-none">
-                      <input
-                        type="checkbox"
-                        checked={sits3h}
-                        onChange={(e) => setSits3h(e.target.checked)}
-                        className="w-4 h-4 rounded border-white/20 bg-[#131418] text-[#ED0417] focus:ring-0 cursor-pointer accent-[#ED0417]"
-                      />
-                      <span>I often sit more than 3 hours at a stretch</span>
-                    </label>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* COLUMN 3: TRAINING */}
-            <div className="p-6 sm:p-7 flex flex-col justify-between">
-              <div>
-                {/* Column Header */}
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-[#ED0417] text-white flex items-center justify-center shadow-[0_0_15px_rgba(237,4,23,0.4)] shrink-0">
-                    <Dumbbell className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h2 className="font-barlow font-bold text-lg text-white uppercase tracking-wide leading-tight">
-                      Training
-                    </h2>
-                    <p className="text-xs text-[#8E8E93]">
-                      Your workout details
-                    </p>
-                  </div>
-                </div>
-
-                {/* Form Fields */}
-                <div className="space-y-4">
-                  {/* Training style */}
-                  <div>
-                    <label htmlFor="trn-style" className="block text-xs text-[#8E8E93] font-medium mb-1.5">
-                      Training style
-                    </label>
-                    <div className="relative">
-                      <select
-                        id="trn-style"
-                        value={met}
-                        onChange={(e) => setMet(e.target.value)}
-                        className="w-full bg-[#131418] border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#ED0417] appearance-none cursor-pointer pr-8 transition-colors"
-                      >
-                        <option value="3.5">Powerlifting</option>
-                        <option value="4.5">Bodybuilding</option>
-                        <option value="7">Athlete or sport</option>
-                      </select>
-                      <ChevronDown className="w-4 h-4 text-[#8E8E93] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    </div>
-                  </div>
-
-                  {/* Sessions / week & Minutes / session */}
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label htmlFor="trn-days" className="block text-xs text-[#8E8E93] font-medium mb-1.5">
-                        Sessions / week
-                      </label>
-                      <div className="relative">
-                        <User className="w-3.5 h-3.5 text-[#8E8E93] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                        <input
-                          id="trn-days"
-                          type="number"
-                          inputMode="numeric"
-                          min="0"
-                          max="14"
-                          value={sessionsPerWeek}
-                          onChange={(e) => setSessionsPerWeek(e.target.value)}
-                          placeholder="4"
-                          className="w-full bg-[#131418] border border-white/10 rounded-lg pl-8 pr-2.5 py-2.5 text-sm text-white placeholder-[#555] focus:outline-none focus:border-[#ED0417] transition-colors"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label htmlFor="trn-mins" className="block text-xs text-[#8E8E93] font-medium mb-1.5">
-                        Minutes / session
-                      </label>
-                      <div className="relative">
-                        <Clock className="w-3.5 h-3.5 text-[#8E8E93] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                        <input
-                          id="trn-mins"
-                          type="number"
-                          inputMode="numeric"
-                          min="0"
-                          max="240"
-                          step="5"
-                          value={minutesPerSession}
-                          onChange={(e) => setMinutesPerSession(e.target.value)}
-                          placeholder="60"
-                          className="w-full bg-[#131418] border border-white/10 rounded-lg pl-8 pr-2.5 py-2.5 text-sm text-white placeholder-[#555] focus:outline-none focus:border-[#ED0417] transition-colors"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Lifting experience */}
-                  <div>
-                    <label htmlFor="trn-lvl" className="block text-xs text-[#8E8E93] font-medium mb-1.5">
-                      Lifting experience
-                    </label>
-                    <div className="relative">
-                      <select
-                        id="trn-lvl"
-                        value={surplusBase}
-                        onChange={(e) => setSurplusBase(e.target.value)}
-                        className="w-full bg-[#131418] border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#ED0417] appearance-none cursor-pointer pr-8 transition-colors"
-                      >
-                        <option value="0.12">Beginner (under 1 year)</option>
-                        <option value="0.07">Intermediate (1–3 years)</option>
-                        <option value="0.04">Advanced (3+ years)</option>
-                      </select>
-                      <ChevronDown className="w-4 h-4 text-[#8E8E93] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    </div>
-                  </div>
-
-                  {/* Medical checkbox */}
-                  <div className="pt-2">
-                    <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[#C5C7CA] select-none">
-                      <input
-                        type="checkbox"
-                        checked={isMedicalBlocked}
-                        onChange={(e) => setIsMedicalBlocked(e.target.checked)}
-                        className="mt-0.5 w-4 h-4 rounded border-white/20 bg-[#131418] text-[#ED0417] focus:ring-0 cursor-pointer accent-[#ED0417]"
-                      />
-                      <span>I’m pregnant, breastfeeding, or have a medical condition affecting diet</span>
-                    </label>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* FULL-WIDTH ACTION BUTTON */}
-          <div className="p-6 sm:p-7 pt-2">
-            <button
-              type="submit"
-              className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#ED0417] via-[#E50924] to-[#B3061A] text-white font-barlow font-bold uppercase tracking-wider text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-[0_0_30px_rgba(237,4,23,0.5)] hover:shadow-[0_0_45px_rgba(237,4,23,0.75)] hover:scale-[1.008] active:scale-[0.99] transition-all cursor-pointer"
-            >
-              <Calculator className="w-5 h-5 text-white" />
-              <span>Calculate My Calories</span>
-              <ArrowRight className="w-5 h-5 text-white ml-0.5" />
-            </button>
-
-            {error && (
-              <p className="text-sm text-[#FF4D5E] font-medium pt-3 text-center" role="alert">
-                {error}
+    <div className="w-full">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* LEFT: CLEAN INTERACTIVE INPUTS */}
+        <div className="lg:col-span-7 rounded-2xl bg-[#0D0D0D] border border-white/[0.08] p-5 sm:p-7 space-y-6">
+          <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
+            <div>
+              <h3 className="text-base font-semibold text-white tracking-tight">
+                Your Metrics
+              </h3>
+              <p className="text-xs text-[#8A8A8A] mt-0.5">
+                Adjust any slider — calories update live.
               </p>
-            )}
+            </div>
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.1] px-2.5 py-1.5 text-[11px] font-medium text-[#9A9A9A] hover:text-white hover:border-white/[0.25] transition-colors"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>Reset</span>
+            </button>
           </div>
-        </form>
-      </div>
 
-      {/* ========================================================
-          RESULTS DASHBOARD (APPEARS WHEN CALCULATED)
-      ======================================================== */}
-      {result && (
-        <section ref={resultRef} className="mt-8 space-y-6 animate-fadeIn">
-          {/* STATS HIGHLIGHT CARD */}
-          <div className="rounded-3xl bg-[#0c0d11]/95 border border-white/10 p-6 sm:p-8 shadow-[0_15px_40px_rgba(0,0,0,0.85)]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-6 border-b border-white/[0.08] gap-2">
-              <div>
-                <h3 className="font-barlow font-bold uppercase text-xl text-white tracking-wide">
-                  Your Calorie Targets
-                </h3>
-                <p className="text-xs text-[#8E8E93]">
-                  Precision intake based on your movement, training intensity and body composition
+          {/* Sex & Body Fat */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <span className="block text-xs font-medium text-[#A6A6A6]">Sex</span>
+              <PillGroup
+                name="Sex"
+                value={inputs.sex}
+                onChange={(v) => update('sex', v)}
+                options={[
+                  { value: 'm', label: 'Male' },
+                  { value: 'f', label: 'Female' },
+                ]}
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="calc-bf" className="block text-xs font-medium text-[#A6A6A6]">
+                Body fat % <span className="text-[#666]">(optional)</span>
+              </label>
+              <input
+                id="calc-bf"
+                type="number"
+                inputMode="decimal"
+                step="any"
+                min="3"
+                max="60"
+                value={inputs.bodyFat}
+                onChange={(e) => update('bodyFat', e.target.value)}
+                placeholder="Auto-estimate"
+                className="w-full h-[38px] rounded-lg bg-[#141414] border border-white/[0.08] px-3 text-xs text-white placeholder-[#555] focus:outline-none focus:border-[#E50924] transition-colors"
+              />
+            </div>
+          </div>
+
+          {/* Sliders: Age, Height, Weight */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <SliderField
+              id="calc-age"
+              label="Age"
+              value={inputs.age}
+              unit="yrs"
+              min={18}
+              max={85}
+              onChange={(v) => update('age', v)}
+            />
+            <SliderField
+              id="calc-height"
+              label="Height"
+              value={inputs.heightCm}
+              unit="cm"
+              min={130}
+              max={220}
+              onChange={(v) => update('heightCm', v)}
+            />
+            <SliderField
+              id="calc-weight"
+              label="Weight"
+              value={inputs.weightKg}
+              unit="kg"
+              min={35}
+              max={200}
+              onChange={(v) => update('weightKg', v)}
+            />
+          </div>
+
+          <div className="h-px bg-white/[0.06]" />
+
+          {/* Activity */}
+          <div className="space-y-4">
+            <div className="space-y-1.5">
+              <span className="block text-xs font-medium text-[#A6A6A6]">Daily job</span>
+              <PillGroup
+                name="Daily job"
+                value={inputs.jobFactor}
+                onChange={(v) => update('jobFactor', v)}
+                options={[
+                  { value: '1.10', label: 'Desk' },
+                  { value: '1.20', label: 'Mixed' },
+                  { value: '1.30', label: 'Active' },
+                ]}
+              />
+            </div>
+
+            <SliderField
+              id="calc-steps"
+              label="Average steps per day"
+              value={inputs.steps}
+              unit="steps"
+              min={0}
+              max={25000}
+              step={500}
+              onChange={(v) => update('steps', v)}
+            />
+          </div>
+
+          <div className="h-px bg-white/[0.06]" />
+
+          {/* Training */}
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <span className="block text-xs font-medium text-[#A6A6A6]">Training style</span>
+                <PillGroup
+                  name="Training style"
+                  value={inputs.met}
+                  onChange={(v) => update('met', v)}
+                  options={[
+                    { value: '3.5', label: 'Power' },
+                    { value: '4.5', label: 'Hypertrophy' },
+                    { value: '7.0', label: 'Athlete' },
+                  ]}
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <span className="block text-xs font-medium text-[#A6A6A6]">Experience</span>
+                <PillGroup
+                  name="Experience"
+                  value={inputs.surplusBase}
+                  onChange={(v) => update('surplusBase', v)}
+                  options={[
+                    { value: '0.12', label: 'Beginner' },
+                    { value: '0.07', label: 'Interm.' },
+                    { value: '0.04', label: 'Advanced' },
+                  ]}
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <SliderField
+                id="calc-sessions"
+                label="Sessions / week"
+                value={inputs.sessionsPerWeek}
+                unit="days"
+                min={0}
+                max={10}
+                onChange={(v) => update('sessionsPerWeek', v)}
+              />
+              <SliderField
+                id="calc-minutes"
+                label="Minutes / session"
+                value={inputs.minutesPerSession}
+                unit="min"
+                min={0}
+                max={150}
+                step={5}
+                onChange={(v) => update('minutesPerSession', v)}
+              />
+            </div>
+          </div>
+
+          {/* Minimal toggles */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs text-[#8A8A8A]">
+            <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={inputs.sits3h}
+                onChange={(e) => update('sits3h', e.target.checked)}
+                className="accent-[#E50924] rounded"
+              />
+              <span>Sit 3+ hours straight daily</span>
+            </label>
+            <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={inputs.isMedicalBlocked}
+                onChange={(e) => update('isMedicalBlocked', e.target.checked)}
+                className="accent-[#E50924] rounded"
+              />
+              <span>Pregnant / medical diet condition</span>
+            </label>
+          </div>
+        </div>
+
+        {/* RIGHT: LIVE RESULT SUMMARY */}
+        <div className="lg:col-span-5 lg:sticky lg:top-24 rounded-2xl bg-[#0D0D0D] border border-white/[0.08] p-5 sm:p-7 space-y-6">
+          {result.error ? (
+            <div className="flex items-start gap-3 rounded-xl bg-[#E50924]/10 border border-[#E50924]/30 p-4 text-xs text-[#FF8A97] leading-relaxed">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#E50924]" />
+              <span>{result.error}</span>
+            </div>
+          ) : (
+            <>
+              {/* Maintenance Hero Stat */}
+              <div className="border-b border-white/[0.07] pb-5">
+                <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#E50924]">
+                  Maintenance (TDEE)
+                </span>
+                <div className="mt-2 flex items-baseline gap-2">
+                  <span className="text-4xl sm:text-5xl font-semibold tracking-tight text-white tabular-nums">
+                    {result.tdee.toLocaleString()}
+                  </span>
+                  <span className="text-sm text-[#8A8A8A]">kcal / day</span>
+                </div>
+                <p className="mt-2 text-xs text-[#8A8A8A] leading-relaxed">
+                  {result.bmrFormulaName} · Est. BF {result.bodyFat}% · BMI {result.bmi}
                 </p>
               </div>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-              {/* TDEE Main */}
-              <div className="sm:col-span-2 lg:col-span-1 bg-[#131418] border-2 border-[#ED0417]/50 rounded-2xl p-4 flex flex-col justify-between shadow-[0_0_20px_rgba(237,4,23,0.15)]">
-                <div>
-                  <span className="block text-xs font-barlow font-bold uppercase text-[#ED0417] tracking-wider">
-                    Maintenance (TDEE)
-                  </span>
-                  <div className="font-barlow font-black text-3xl sm:text-4xl text-white tracking-tight leading-tight my-1">
-                    {result.tdee.toLocaleString()}
-                  </div>
-                </div>
-                <span className="block text-xs text-[#8E8E93]">kcal per day</span>
-              </div>
-
-              {/* Fat Loss */}
-              <div className="bg-[#131418] border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
-                <div>
-                  <span className="block text-xs font-barlow font-bold uppercase text-[#8E8E93] tracking-wider">
-                    Fat Loss
-                  </span>
-                  <div className="font-barlow font-black text-2xl sm:text-3xl text-white tracking-tight my-1">
-                    {result.goals.fatLoss.kcal.toLocaleString()}
-                  </div>
-                </div>
-                <span className="block text-xs text-[#8E8E93] leading-snug">
-                  {result.goals.fatLoss.pctChange} · about {result.goals.fatLoss.weeklyRate}
+              {/* Interactive Goal Cards */}
+              <div className="space-y-2.5">
+                <span className="block text-xs font-medium text-[#A6A6A6]">
+                  Target Goal
                 </span>
-              </div>
-
-              {/* Lean Gain */}
-              <div className="bg-[#131418] border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
-                <div>
-                  <span className="block text-xs font-barlow font-bold uppercase text-[#8E8E93] tracking-wider">
-                    Lean Gain
-                  </span>
-                  <div className="font-barlow font-black text-2xl sm:text-3xl text-white tracking-tight my-1">
-                    {result.goals.leanGain.kcal.toLocaleString()}
-                  </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {Object.entries(result.goals).map(([key, goal]) => {
+                    const active = selectedGoal === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setSelectedGoal(key)}
+                        className={`text-left rounded-xl p-3 border transition-all duration-150 ${
+                          active
+                            ? 'bg-[#E50924]/10 border-[#E50924]/60'
+                            : 'bg-[#141414] border-white/[0.06] hover:border-white/[0.18]'
+                        }`}
+                      >
+                        <div className="text-[11px] text-[#9A9A9A]">{goal.title}</div>
+                        <div className="mt-1 text-xl font-semibold text-white tabular-nums">
+                          {goal.kcal.toLocaleString()}
+                        </div>
+                        <div className="mt-0.5 text-[10px] font-medium text-[#E50924]">
+                          {goal.pctChange}
+                          {goal.weeklyRate ? ` · ${goal.weeklyRate}` : ''}
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
-                <span className="block text-xs text-[#8E8E93] leading-snug">
-                  {result.goals.leanGain.pctChange} · slow, lean
-                </span>
               </div>
 
-              {/* Muscle Building */}
-              <div className="bg-[#131418] border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
-                <div>
-                  <span className="block text-xs font-barlow font-bold uppercase text-[#8E8E93] tracking-wider">
-                    Muscle Building
-                  </span>
-                  <div className="font-barlow font-black text-2xl sm:text-3xl text-white tracking-tight my-1">
-                    {result.goals.muscle.kcal.toLocaleString()}
-                  </div>
+              {/* Minimal Proportional Energy Breakdown Bar */}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between text-[11px] text-[#8A8A8A]">
+                  <span>Daily Energy Breakdown</span>
+                  <span>{result.tdee.toLocaleString()} kcal</span>
                 </div>
-                <span className="block text-xs text-[#8E8E93] leading-snug">
-                  {result.goals.muscle.pctChange} · steady
-                </span>
-              </div>
-
-              {/* Bulking */}
-              <div className="bg-[#131418] border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
-                <div>
-                  <span className="block text-xs font-barlow font-bold uppercase text-[#8E8E93] tracking-wider">
-                    Bulking
-                  </span>
-                  <div className="font-barlow font-black text-2xl sm:text-3xl text-white tracking-tight my-1">
-                    {result.goals.bulk.kcal.toLocaleString()}
-                  </div>
+                <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                  {breakdown.map((item) => (
+                    <div
+                      key={item.label}
+                      className={`${item.color} h-full transition-all duration-300`}
+                      style={{ width: `${(item.value / totalBreakdown) * 100}%` }}
+                      title={`${item.label}: ${Math.round(item.value)} kcal`}
+                    />
+                  ))}
                 </div>
-                <span className="block text-xs text-[#8E8E93] leading-snug">
-                  {result.goals.bulk.pctChange} · fast
-                </span>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#8A8A8A]">
+                  {breakdown.map((item) => (
+                    <span key={item.label} className="inline-flex items-center gap-1.5">
+                      <span className={`w-1.5 h-1.5 rounded-full ${item.color}`} />
+                      {item.label} {Math.round(item.value)}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <p className="text-xs sm:text-sm text-[#8E8E93] mt-5 leading-relaxed pt-3 border-t border-white/[0.06]">
-              {result.metaSummary}
-            </p>
-          </div>
-
-          {/* LOCKED 1:1 COACHING BOX */}
-          <div className="rounded-3xl bg-[#0c0d11]/95 border-2 border-dashed border-[#ED0417]/40 p-6 sm:p-8 text-center relative overflow-hidden">
-            {/* Blurred macro preview */}
-            <div
-              className="text-xs sm:text-sm text-[#777] font-mono select-none pointer-events-none filter blur-[5px] mb-3 leading-relaxed opacity-50"
-              aria-hidden="true"
-            >
-              Protein 164 g · Carbs 290 g · Fat 68 g<br />
-              Carb cycling: high 3 days, low 4 days<br />
-              Refeed and diet break schedule
-            </div>
-
-            <div className="max-w-xl mx-auto relative z-10">
-              <div className="w-12 h-12 rounded-full bg-[#180406] border border-[#ED0417]/40 flex items-center justify-center text-[#ED0417] mx-auto mb-3 shadow-[0_0_20px_rgba(237,4,23,0.3)]">
-                <Lock className="w-5 h-5" />
+              {/* CTA */}
+              <div className="pt-2 space-y-2.5">
+                <a
+                  href={result.waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#E50924] hover:bg-[#c8071e] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors"
+                >
+                  <span>Get My Macros on WhatsApp</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+                <p className="text-[11px] text-[#6E6E6E] leading-relaxed text-center">
+                  Estimates only (~10–15%). Track weight for 2 weeks and adjust 100–200 kcal as needed.
+                </p>
               </div>
-              <h3 className="font-barlow font-bold uppercase text-xl sm:text-2xl text-white mb-2 tracking-wide">
-                Macros and Strategy are Coached 1:1
-              </h3>
-              <p className="text-xs sm:text-sm text-[#C5C7CA] mb-5 leading-relaxed font-inter">
-                Your protein, carbs and fat split, calorie and carb cycling, refeeds and the periodized plan to reach your goal are customized personally by Coach Arjun.
-              </p>
-
-              <a
-                href={result.waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-barlow font-bold uppercase tracking-wider text-sm shadow-[0_0_25px_rgba(16,185,129,0.35)] transition-all cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4 fill-white" />
-                <span>Get My Macros on WhatsApp</span>
-              </a>
-            </div>
-          </div>
-
-          {/* EQUATIONS ACCORDION */}
-          <div className="rounded-2xl bg-[#0c0d11]/95 border border-white/10 p-4 sm:p-5">
-            <details className="cursor-pointer group">
-              <summary className="text-xs sm:text-sm font-barlow font-bold uppercase tracking-wider text-white outline-none select-none flex items-center justify-between">
-                <span>For the developer: equations & physiological references</span>
-                <ChevronDown className="w-4 h-4 text-[#8E8E93] group-open:rotate-180 transition-transform" />
-              </summary>
-              <pre className="mt-3 p-4 bg-[#08090b] border border-white/10 rounded-xl text-[11px] font-mono text-[#8E8E93] overflow-x-auto leading-relaxed">
-{`INPUTS: sex, age, height_cm, weight_kg, bf% (optional),
- job_factor (1.10 / 1.20 / 1.30), steps, sits3h (bool),
- MET (3.5 PL / 4.5 BB / 7 athlete), sessions/wk, minutes,
- surplus_base (0.12 beginner / 0.07 inter / 0.04 adv)
-
-1. BODY FAT (if blank)
- BMI = kg / (m^2)
- BF% = 1.2*BMI + 0.23*age - 10.8*(1 male, 0 female) - 5.4
-
-2. BMR
- LBM = kg * (1 - BF/100)
- BF given:   BMR = 370 + 21.6 * LBM   (Katch-McArdle)
- BF blank:   Mifflin-St Jeor
-   M: 10*kg + 6.25*cm - 5*age + 5
-   F: 10*kg + 6.25*cm - 5*age - 161
- (Option: Cunningham 500 + 22*LBM for athletes with BF given)
-
-3. DAILY MOVEMENT
- base = BMR * job_factor * (sits3h ? 0.97 : 1)
- step_kcal = max(0, steps - 3000) * kg * 0.0004
-
-4. TRAINING
- session_kcal = (MET - 1) * kg * (minutes / 60)
- train_kcal = session_kcal * sessions / 7
-
-5. TDEE
- TDEE = (base + step_kcal + train_kcal) * 1.08   (1.08 = TEF)
-
-6. GOALS
- deficit% = 0.22 if BF>25, 0.17 if 15-25, 0.12 if <15
- fat_loss = TDEE * (1 - deficit%)
-   - cap loss at 1% bodyweight/week: deficit_kcal <= kg*0.01*7700/7
- lean_gain = TDEE * (1 + surplus_base * 0.5)
- muscle    = TDEE * (1 + surplus_base)
- bulk      = TDEE * (1 + min(surplus_base * 1.5, 0.20))
-
-7. SAFETY
- floor = max(BMR, 1200 female / 1500 male)
- fat_loss = max(fat_loss, floor)
- Block: age < 18, pregnant/breastfeeding/medical box ticked.
- Validate ranges (age 18-99, height 120-230, weight 35-250).
- Round all results to nearest 10 kcal.
-
-8. LOCKED (not shown): protein/fat/carb split, cycling, refeeds.
- CTA opens https://wa.me/${WA_COACH_NUMBER}?text=ENCODED_MESSAGE`}
-              </pre>
-            </details>
-          </div>
-
-          {/* FOOTNOTE */}
-          <p className="text-xs text-[#787f87] text-center leading-relaxed">
-            Estimates only, typically within 10–15%. Track your weight for 2 weeks and adjust by 100–200 kcal if the trend is off. Not medical advice.
-          </p>
-        </section>
-      )}
+            </>
+          )}
+        </div>
+      </div>
     </div>
   );
 };
+
+export default BMICalculatorWidget;

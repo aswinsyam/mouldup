@@ -45,7 +45,7 @@ export const EbookDetails = () => {
     <div className="w-full bg-[#050505]">
       {/* Top Breadcrumb Nav */}
       <section className="py-6 bg-[#080808] border-b border-[#292929]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="page-shell flex items-center justify-between">
           <Link
             to="/ebooks"
             className="inline-flex items-center gap-2 text-xs font-barlow font-bold uppercase tracking-wider text-[#A6A6A6] hover:text-white transition-colors"
@@ -61,7 +61,7 @@ export const EbookDetails = () => {
 
       {/* Main Product Showcase */}
       <section className="py-16 bg-[#0B0B0B] border-b border-[#292929]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="page-shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Product Cover Showcase */}
             <div className="lg:col-span-5">
@@ -211,7 +211,7 @@ export const EbookDetails = () => {
       {/* Related Products */}
       {relatedEbooks.length > 0 && (
         <section className="py-16 bg-[#080808]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="page-shell">
             <h3 className="text-2xl font-barlow font-bold uppercase text-white mb-8">
               Related Masterclasses & Blueprints
             </h3>

@@ -10,9 +10,6 @@ import {
   BarChart2,
   Brain,
   Play,
-  Trophy,
-  Target,
-  Heart,
   ChevronDown,
   X
 } from 'lucide-react';
@@ -24,7 +21,7 @@ import { TransformationCard } from '../components/transformations/Transformation
 import { EbookCard } from '../components/ebooks/EbookCard';
 import { BMICalculatorWidget } from '../components/bmi/BMICalculatorWidget';
 import { FAQAssistant } from '../components/faq/FAQAssistant';
-import { StudentOfferTeaser } from '../components/student/StudentOfferTeaser';
+import { StudentOfferPromo } from '../components/student/StudentOfferPromo';
 import { coachingPlans } from '../data/coachingPlans';
 import { transformationsData } from '../data/transformations';
 import { ebooksData } from '../data/ebooks';
@@ -80,40 +77,40 @@ export const Home = () => {
               </div>
 
               {/* Dominant Hero Headline */}
-              <div className="mb-3 sm:mb-4">
+              <div className="mb-4 sm:mb-5">
                 {/* Line 1: MOULD UP */}
-                <div className="flex items-baseline gap-2 relative mb-1 sm:mb-1.5">
+                <div className="flex items-baseline gap-2 relative mb-1.5">
                   <h1 className="font-barlow font-black italic uppercase text-5xl sm:text-6xl md:text-7xl lg:text-[84px] tracking-tight leading-[0.92]">
-                    <span className="inline-block pr-2.5 sm:pr-3.5 text-transparent bg-clip-text bg-gradient-to-b from-white via-[#F0F0F0] to-[#B0B0B0] drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
+                    <span className="inline-block pr-2.5 sm:pr-3 text-white">
                       MOULD
                     </span>{' '}
-                    <span className="inline-block pr-2.5 sm:pr-3.5 text-transparent bg-clip-text bg-gradient-to-r from-[#FF1A35] via-[#ED0417] to-[#B3061A] drop-shadow-[0_0_25px_rgba(237,4,23,0.65)]">
+                    <span className="inline-block pr-2.5 sm:pr-3 text-[#ED0417]">
                       UP
                     </span>
                   </h1>
                 </div>
 
                 {/* Line 2: BUILD YOUR BODY. */}
-                <div className="font-barlow font-black italic uppercase text-3xl sm:text-4xl md:text-5xl lg:text-[54px] tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-[#ECECEC] to-[#999999] leading-[0.98] drop-shadow-sm mb-1 sm:mb-1.5 pr-2">
+                <div className="font-barlow font-black italic uppercase text-3xl sm:text-4xl md:text-5xl lg:text-[52px] tracking-tight text-white/95 leading-[0.98] mb-1 pr-2">
                   BUILD YOUR BODY.
                 </div>
 
                 {/* Line 3: SHAPE YOUR MIND. */}
-                <div className="font-barlow font-black italic uppercase text-3xl sm:text-4xl md:text-5xl lg:text-[54px] tracking-tight text-[#ED0417] drop-shadow-[0_0_25px_rgba(237,4,23,0.6)] leading-[0.98] pr-2">
+                <div className="font-barlow font-black italic uppercase text-3xl sm:text-4xl md:text-5xl lg:text-[52px] tracking-tight text-[#ED0417] leading-[0.98] pr-2">
                   SHAPE YOUR MIND.
                 </div>
               </div>
 
               {/* Official Brand Statement */}
-              <p className="max-w-xl text-sm sm:text-base text-[#C5C7CA] font-inter leading-relaxed mb-5 sm:mb-6">
-                At <span className="font-bold text-white tracking-wide">MOULD UP</span>, we go beyond workouts. We help you build a stronger body, a sharper mindset, and a healthier, more disciplined lifestyle.
+              <p className="max-w-xl text-sm sm:text-base text-[#C5C7CA] font-inter leading-relaxed mb-6">
+                At <span className="font-semibold text-white">MOULD UP</span>, we go beyond workouts. We help you build a stronger body, a sharper mindset, and a healthier, more disciplined lifestyle.
               </p>
 
               {/* Action Buttons Row */}
-              <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-5 sm:mb-6">
+              <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-6">
                 <Link
                   to="/coaching"
-                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#ED0417] via-[#DE0822] to-[#B3061A] text-white text-xs sm:text-sm font-inter font-semibold shadow-[0_0_25px_rgba(237,4,23,0.5)] hover:shadow-[0_0_35px_rgba(237,4,23,0.75)] transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-lg bg-gradient-to-b from-[#F0122A] to-[#C8071E] hover:from-[#FF1E36] hover:to-[#D90820] border border-white/15 text-white text-xs sm:text-sm font-barlow font-bold uppercase tracking-wider shadow-[0_10px_28px_rgba(229,9,36,0.35)] hover:shadow-[0_14px_36px_rgba(229,9,36,0.5)] transition-all duration-200 active:scale-[0.98]"
                 >
                   <span>Explore Coaching Plans</span>
                   <ArrowRight className="w-4 h-4" />
@@ -122,9 +119,9 @@ export const Home = () => {
                 <button
                   type="button"
                   onClick={() => setStoryModalOpen(true)}
-                  className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-black/40 hover:bg-white/[0.08] text-white text-xs sm:text-sm font-inter font-medium border border-white/20 hover:border-white/40 backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+                  className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] backdrop-blur-md text-white text-xs sm:text-sm font-barlow font-bold uppercase tracking-wider border border-white/[0.14] hover:border-white/[0.28] transition-all duration-200 active:scale-[0.98]"
                 >
-                  <span className="w-5 h-5 rounded-full border border-white/50 flex items-center justify-center">
+                  <span className="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center">
                     <Play className="w-2.5 h-2.5 fill-white text-white ml-0.5" />
                   </span>
                   <span>Watch Our Story</span>
@@ -132,7 +129,7 @@ export const Home = () => {
               </div>
 
               {/* 3 Feature Highlights in a Row (Matching Title Case Reference Design) */}
-              <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-1 max-w-lg w-full">
+              <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-3 sm:gap-5 pt-1 max-w-lg w-full">
                 {/* Feature 1: Personalized Coaching */}
                 <div className="flex items-center gap-2.5 sm:gap-3">
                   <div className="w-10 h-10 rounded-full bg-[#180406] border border-[#ED0417]/40 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(237,4,23,0.3)]">
@@ -182,65 +179,6 @@ export const Home = () => {
 
             {/* Right Column: Dynamic Art Frame (Clean on desktop so the background artwork shines through) */}
             <div className="hidden lg:block lg:col-span-5 h-full min-h-[420px] pointer-events-none" />
-          </div>
-        </div>
-
-        {/* Floating Glassmorphic Stats Strip */}
-        <div className="relative z-10 w-full max-w-4xl mx-auto px-4 mt-3 sm:mt-4">
-          <div className="py-2.5 px-3.5 sm:py-3 sm:px-6 rounded-xl sm:rounded-2xl bg-[#0B0B0B]/85 backdrop-blur-xl border border-[#ED0417]/25 shadow-[0_12px_30px_rgba(0,0,0,0.85),0_0_20px_rgba(237,4,23,0.1)]">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 items-center">
-              {/* Stat 1: 1,500+ Transformations */}
-              <div className="flex items-center gap-2.5 sm:gap-3 px-1 sm:px-2">
-                <Users className="w-5 h-5 sm:w-6 sm:h-6 text-[#ED0417] shrink-0" strokeWidth={1.8} />
-                <div>
-                  <div className="font-barlow font-black text-xl sm:text-2xl text-white tracking-tight leading-none">
-                    1,500+
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] text-[#8E8E93] font-medium tracking-wide mt-0.5">
-                    Transformations
-                  </div>
-                </div>
-              </div>
-
-              {/* Stat 2: 10+ Years of Experience */}
-              <div className="flex items-center gap-2.5 sm:gap-3 px-1 sm:px-2">
-                <Trophy className="w-5 h-5 sm:w-6 sm:h-6 text-[#ED0417] shrink-0" strokeWidth={1.8} />
-                <div>
-                  <div className="font-barlow font-black text-xl sm:text-2xl text-white tracking-tight leading-none">
-                    10+
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] text-[#8E8E93] font-medium tracking-wide mt-0.5">
-                    Years of Experience
-                  </div>
-                </div>
-              </div>
-
-              {/* Stat 3: 95% Client Success Rate */}
-              <div className="flex items-center gap-2.5 sm:gap-3 px-1 sm:px-2">
-                <Target className="w-5 h-5 sm:w-6 sm:h-6 text-[#ED0417] shrink-0" strokeWidth={1.8} />
-                <div>
-                  <div className="font-barlow font-black text-xl sm:text-2xl text-white tracking-tight leading-none">
-                    95%
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] text-[#8E8E93] font-medium tracking-wide mt-0.5">
-                    Client Success Rate
-                  </div>
-                </div>
-              </div>
-
-              {/* Stat 4: 24/7 Coach Support */}
-              <div className="flex items-center gap-2.5 sm:gap-3 px-1 sm:px-2">
-                <Heart className="w-5 h-5 sm:w-6 sm:h-6 text-[#ED0417] shrink-0" strokeWidth={1.8} />
-                <div>
-                  <div className="font-barlow font-black text-xl sm:text-2xl text-white tracking-tight leading-none">
-                    24/7
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] text-[#8E8E93] font-medium tracking-wide mt-0.5">
-                    Coach Support
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -598,6 +536,10 @@ export const Home = () => {
               Compare All 5 Plans & Specifications
             </Button>
           </div>
+
+          <div className="mt-10">
+            <StudentOfferPromo variant="compact" />
+          </div>
         </div>
       </section>
 
@@ -632,59 +574,61 @@ export const Home = () => {
       </section>
 
       {/* ========================================================
-          SECTION 7: FITNESS CONNECTIONS & BMI PREVIEW
+          SECTION 7: FITNESS CONNECTIONS & COMMUNITY
       ======================================================== */}
-      <section className="py-20 bg-[#0B0B0B] border-b border-[#292929]">
+      <section className="py-16 sm:py-20 bg-[#0B0B0B] border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left Column: Community Preview */}
-            <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2 mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E50924]"></span>
-                <span className="text-xs font-barlow font-bold uppercase tracking-widest text-[#E50924]">
+          <div className="surface-card p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E50924]/30 bg-[#E50924]/[0.08] px-3.5 py-1 mb-4">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#E50924] shadow-[0_0_8px_#E50924]" />
+                <span className="text-[11px] font-barlow font-bold uppercase tracking-[0.2em] text-[#FF4D62]">
                   THE MOULD UP ECOSYSTEM
                 </span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-barlow font-bold uppercase tracking-tight text-white mb-4">
-                ATHLETE CONNECTIONS & <span className="text-[#E50924]">COMMUNITY</span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-barlow font-black uppercase tracking-tight text-white mb-3 leading-[0.96]">
+                ATHLETE CONNECTIONS &amp; <span className="text-gradient-red">COMMUNITY</span>
               </h2>
-              <p className="text-sm text-[#A6A6A6] leading-relaxed mb-6 font-inter">
+              <p className="text-sm sm:text-base text-[#A6A6A6] leading-relaxed">
                 Gain verified access to our private community of serious trainees, competitive bodybuilders, and alumni. Share lifting PRs, receive form feedback, and stay surrounded by people committed to self-mastery.
               </p>
+            </div>
 
-              <div className="p-4 rounded bg-[#111111] border border-[#292929] mb-6 space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded bg-[#E50924]/20 text-[#E50924]">
-                    <Users className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h5 className="text-sm font-barlow font-bold uppercase text-white">
-                      Private Discord & WhatsApp Access
-                    </h5>
-                    <p className="text-xs text-[#A6A6A6]">
-                      Direct communication channel for active coaching athletes.
-                    </p>
-                  </div>
+            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-4 shrink-0">
+              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#0B0B0B] border border-white/[0.08]">
+                <div className="p-2 rounded-lg bg-[#E50924]/15 text-[#E50924]">
+                  <Users className="w-4 h-4" />
+                </div>
+                <div>
+                  <h5 className="text-xs font-barlow font-bold uppercase tracking-wider text-white">
+                    Private Discord &amp; WhatsApp Access
+                  </h5>
+                  <p className="text-[11px] text-[#8E8E93]">
+                    Direct channel for active coaching athletes.
+                  </p>
                 </div>
               </div>
-
-              <Button to="/community" variant="primary" icon={ArrowRight}>
+              <Button to="/community" variant="primary" icon={ArrowRight} className="w-full sm:w-auto">
                 Explore Athlete Directory
               </Button>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Right Column: Calorie Calculator */}
-            <div className="lg:col-span-7">
-              <div className="mb-4">
-                <h3 className="text-2xl font-bold text-white">
-                  Calorie Calculator
-                </h3>
-                <p className="text-xs text-[#9aa1a9] mt-1">
-                  Find your real maintenance calories using your steps, job, training and body fat.
-                </p>
-              </div>
-              <BMICalculatorWidget compact={true} />
-            </div>
+      {/* ========================================================
+          SECTION 7B: CALORIE CALCULATOR
+      ======================================================== */}
+      <section className="py-16 sm:py-20 bg-[#050505] border-b border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            badgeText="PRECISION NUTRITION"
+            title="CALORIE"
+            titleHighlight="CALCULATOR"
+            subtitle="Find your real maintenance calories using your steps, job, training intensity, and body fat."
+          />
+          <div className="max-w-5xl mx-auto">
+            <BMICalculatorWidget compact={true} />
           </div>
         </div>
       </section>
@@ -692,7 +636,7 @@ export const Home = () => {
       {/* ========================================================
           SECTION 8: PREDEFINED FAQ ASSISTANT PREVIEW
       ======================================================== */}
-      <section className="py-20 bg-[#111111] border-b border-[#292929]">
+      <section className="py-16 sm:py-20 bg-[#0B0B0B] border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badgeText="INSTANT CLARITY"
@@ -701,16 +645,11 @@ export const Home = () => {
             subtitle="Click any frequently asked question below to inspect coaching mechanics, plan suitability, or e-book purchases."
           />
 
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-4xl mx-auto">
             <FAQAssistant />
           </div>
         </div>
       </section>
-
-      {/* ========================================================
-          SECTION 8.5: STUDENT SPECIAL OFFER TEASER
-      ======================================================== */}
-      <StudentOfferTeaser />
 
       {/* ========================================================
           SECTION 9: FINAL CALL TO ACTION

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Button } from '../components/common/Button';
+import { PageHero } from '../components/common/PageHero';
 import { validateEmail, validatePhone } from '../utils/validation';
 import { Mail, MessageSquare, CheckCircle2, AlertCircle, ArrowRight, ShieldCheck, Clock } from 'lucide-react';
 
@@ -56,27 +57,13 @@ export const Contact = () => {
 
   return (
     <div className="w-full bg-[#050505]">
-      {/* Header Banner */}
-      <section className="py-16 sm:py-24 bg-[#080808] border-b border-[#292929] relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#E50924]/10 rounded-full blur-[140px] pointer-events-none"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#111111] border border-[#292929] mb-4">
-            <Mail className="w-4 h-4 text-[#E50924]" />
-            <span className="text-xs font-barlow font-bold uppercase tracking-widest text-[#E50924]">
-              DIRECT LINE
-            </span>
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl font-barlow font-extrabold uppercase tracking-tight text-white mb-4">
-            CONTACT <span className="text-[#E50924]">MOULD UP</span>
-          </h1>
-
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-[#A6A6A6] font-inter leading-relaxed">
-            Have questions about our coaching methodology, plan suitability, or custom programming? Submit your inquiry directly to our coaching desk.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Direct Line"
+        title="Contact"
+        highlight="MOULD UP"
+        description="Have questions about our coaching methodology, plan suitability, or custom programming? Submit your inquiry directly to our coaching desk."
+        icon={Mail}
+      />
 
       {/* Main Form & Contact Info */}
       <section className="py-16 bg-[#111111]">
@@ -178,9 +165,14 @@ export const Contact = () => {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
-                    <h3 className="text-xl font-barlow font-bold uppercase text-white mb-4">
+                    <h3 className="text-xl font-barlow font-bold uppercase text-white mb-3">
                       Direct Inquiry Form
                     </h3>
+                    <div className="mb-4 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed text-[#C5C7CA]">
+                      <strong className="text-amber-300">Prototype demo:</strong>{' '}
+                      submissions are simulated in the browser and are not delivered to a
+                      live inbox.
+                    </div>
 
                     <div>
                       <label htmlFor="name" className="block text-xs font-barlow font-bold uppercase tracking-wider text-[#C5C7CA] mb-1">
@@ -190,15 +182,18 @@ export const Contact = () => {
                         id="name"
                         type="text"
                         name="name"
+                        autoComplete="name"
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="e.g. Vikram Sharma"
-                        className={`w-full px-4 py-2.5 rounded bg-[#0B0B0B] border text-white text-sm focus:outline-none focus:border-[#C5C7CA] transition-colors ${
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? 'name-error' : undefined}
+                        className={`w-full px-4 py-2.5 rounded-md bg-[#0B0B0B] border text-white text-sm focus:outline-none focus:border-[#C5C7CA] transition-colors ${
                           errors.name ? 'border-[#E50924]' : 'border-[#292929]'
                         }`}
                       />
                       {errors.name && (
-                        <p className="text-xs text-[#E50924] mt-1 flex items-center gap-1">
+                        <p id="name-error" className="text-xs text-[#E50924] mt-1 flex items-center gap-1">
                           <AlertCircle className="w-3.5 h-3.5" />
                           <span>{errors.name}</span>
                         </p>
@@ -214,15 +209,18 @@ export const Contact = () => {
                           id="email"
                           type="email"
                           name="email"
+                          autoComplete="email"
                           value={formData.email}
                           onChange={handleChange}
                           placeholder="name@domain.com"
-                          className={`w-full px-4 py-2.5 rounded bg-[#0B0B0B] border text-white text-sm focus:outline-none focus:border-[#C5C7CA] transition-colors ${
+                          aria-invalid={Boolean(errors.email)}
+                          aria-describedby={errors.email ? 'email-error' : undefined}
+                          className={`w-full px-4 py-2.5 rounded-md bg-[#0B0B0B] border text-white text-sm focus:outline-none focus:border-[#C5C7CA] transition-colors ${
                             errors.email ? 'border-[#E50924]' : 'border-[#292929]'
                           }`}
                         />
                         {errors.email && (
-                          <p className="text-xs text-[#E50924] mt-1 flex items-center gap-1">
+                          <p id="email-error" className="text-xs text-[#E50924] mt-1 flex items-center gap-1">
                             <AlertCircle className="w-3.5 h-3.5" />
                             <span>{errors.email}</span>
                           </p>
@@ -237,15 +235,18 @@ export const Contact = () => {
                           id="phone"
                           type="tel"
                           name="phone"
+                          autoComplete="tel"
                           value={formData.phone}
                           onChange={handleChange}
                           placeholder="10-digit mobile"
-                          className={`w-full px-4 py-2.5 rounded bg-[#0B0B0B] border text-white text-sm focus:outline-none focus:border-[#C5C7CA] transition-colors ${
+                          aria-invalid={Boolean(errors.phone)}
+                          aria-describedby={errors.phone ? 'phone-error' : undefined}
+                          className={`w-full px-4 py-2.5 rounded-md bg-[#0B0B0B] border text-white text-sm focus:outline-none focus:border-[#C5C7CA] transition-colors ${
                             errors.phone ? 'border-[#E50924]' : 'border-[#292929]'
                           }`}
                         />
                         {errors.phone && (
-                          <p className="text-xs text-[#E50924] mt-1 flex items-center gap-1">
+                          <p id="phone-error" className="text-xs text-[#E50924] mt-1 flex items-center gap-1">
                             <AlertCircle className="w-3.5 h-3.5" />
                             <span>{errors.phone}</span>
                           </p>
@@ -276,23 +277,25 @@ export const Contact = () => {
                       <label htmlFor="message" className="block text-xs font-barlow font-bold uppercase tracking-wider text-[#C5C7CA] mb-1">
                         Your Message *
                       </label>
-                      <textarea
-                        id="message"
-                        name="message"
-                        rows={4}
-                        value={formData.message}
-                        onChange={handleChange}
-                        placeholder="Tell us about your fitness goal, schedule, or specific questions..."
-                        className={`w-full px-4 py-2.5 rounded bg-[#0B0B0B] border text-white text-sm focus:outline-none focus:border-[#C5C7CA] transition-colors ${
-                          errors.message ? 'border-[#E50924]' : 'border-[#292929]'
-                        }`}
-                      />
-                      {errors.message && (
-                        <p className="text-xs text-[#E50924] mt-1 flex items-center gap-1">
-                          <AlertCircle className="w-3.5 h-3.5" />
-                          <span>{errors.message}</span>
-                        </p>
-                      )}
+<textarea
+                          id="message"
+                          name="message"
+                          rows={4}
+                          value={formData.message}
+                          onChange={handleChange}
+                          placeholder="Tell us about your fitness goal, schedule, or specific questions..."
+                          aria-invalid={Boolean(errors.message)}
+                          aria-describedby={errors.message ? 'message-error' : undefined}
+                          className={`w-full px-4 py-2.5 rounded-md bg-[#0B0B0B] border text-white text-sm focus:outline-none focus:border-[#C5C7CA] transition-colors ${
+                            errors.message ? 'border-[#E50924]' : 'border-[#292929]'
+                          }`}
+                        />
+                        {errors.message && (
+                          <p id="message-error" className="text-xs text-[#E50924] mt-1 flex items-center gap-1">
+                            <AlertCircle className="w-3.5 h-3.5" />
+                            <span>{errors.message}</span>
+                          </p>
+                        )}
                     </div>
 
                     <div className="pt-2">
