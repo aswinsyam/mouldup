@@ -3,6 +3,7 @@ import { SectionHeading } from '../components/common/SectionHeading';
 import { PlanCard } from '../components/coaching/PlanCard';
 import { PlanComparison } from '../components/coaching/PlanComparison';
 import { EnrollmentModal } from '../components/coaching/EnrollmentModal';
+import { StudentOfferSection } from '../components/student/StudentOfferSection';
 import { coachingPlans } from '../data/coachingPlans';
 import { ShieldCheck, HelpCircle, Zap, Award } from 'lucide-react';
 import { Button } from '../components/common/Button';
@@ -94,6 +95,9 @@ export const Coaching = () => {
           </div>
         </div>
       </section>
+
+      {/* Student Special Offer */}
+      <StudentOfferSection />
 
       {/* Detailed Side-by-Side Comparison Table */}
       <section className="py-20 bg-[#111111] border-b border-[#292929]">

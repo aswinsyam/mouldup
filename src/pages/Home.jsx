@@ -24,6 +24,7 @@ import { TransformationCard } from '../components/transformations/Transformation
 import { EbookCard } from '../components/ebooks/EbookCard';
 import { BMICalculatorWidget } from '../components/bmi/BMICalculatorWidget';
 import { FAQAssistant } from '../components/faq/FAQAssistant';
+import { StudentOfferTeaser } from '../components/student/StudentOfferTeaser';
 import { coachingPlans } from '../data/coachingPlans';
 import { transformationsData } from '../data/transformations';
 import { ebooksData } from '../data/ebooks';
@@ -705,6 +706,11 @@ export const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* ========================================================
+          SECTION 8.5: STUDENT SPECIAL OFFER TEASER
+      ======================================================== */}
+      <StudentOfferTeaser />
 
       {/* ========================================================
           SECTION 9: FINAL CALL TO ACTION
